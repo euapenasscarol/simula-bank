@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>SimulaBank - Simulador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+html { font-family: 'Inter', Arial, sans-serif; }
+body { background: #ffffff; font-family: 'Inter', Arial, sans-serif; font-size: 16px; line-height: 1.5; color: #0f172a; margin: 0; padding: 20px; }
+* { font-family: 'Inter', Arial, sans-serif; }
+.subtitulo { font-size: 24px; font-weight: 600; margin: 8px 0; }
+.aviso-ficticio { font-size: 14px; color: #475569; margin: 4px 0; }
+body.noturno .aviso-ficticio { color: #ffffff; }
+.rodape { text-align: center; font-size: 14px; color: #475569; margin: 16px 0 4px 0; }
+body.noturno .rodape { color: #94a3b8; }
+.cabecalho { text-align: center; max-width: 700px; margin: 0 auto 24px auto; }
+.quadro-final { border: 2px solid #1d4ed8; border-radius: 16px; padding: 16px 20px; margin: 24px 0; background: #eff6ff; }
+.quadro-final ol { padding-left: 20px; }
+.quadro-final li { margin-bottom: 12px; }
+#refazer-wrap { display: none; }
+#refazer-wrap.visivel { display: block; }
+body.noturno { background: #121417; color: #E6EDF3; }
+body.noturno h1, body.noturno h2 { color: #79C0FF; }
+body.noturno a { color: #79C0FF; }
+body.noturno button { background: #2B313A; color: #E6EDF3; border-color: #3E4652; }
+body.noturno button.correto { background: #14301f; border-color: #2ea043; color: #7ee2a8; }
+body.noturno button.errado { background: #3d1f1f; border-color: #c0392b; color: #ffb4a8; }
+body.noturno .feedback.certo { background: #14301f; color: #7ee2a8; }
+body.noturno .feedback.errado { background: #3d1f1f; color: #ffb4a8; }
+h1 { color: #1d4ed8; margin: 4px 0; }
+h2 { color: #1d4ed8; font-size: 20px; font-weight: 600; }
+p { font-size: 16px; }
+a { color: #1d4ed8; }
+button { display: block; width: 100%; background: #ffffff; border: 1px solid #93c5fd; color: #1e40af; padding: 10px; border-radius: 10px; margin: 4px 0; cursor: pointer; text-align: left; font-family: 'Inter', Arial, sans-serif; font-size: 16px; line-height: 1.5; }
+button:disabled { cursor: default; }
+button.correto { background: #dcfce7; border-color: #22c55e; color: #166534; }
+button.errado { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+.site { max-width: 1100px; margin: 20px auto; background: #ffffff; border: 1px solid #dbeafe; border-radius: 28px; padding: 20px; box-shadow: 0 10px 30px rgba(15,23,42,.12); }
+body.noturno .site { background: #1B1F24; border-color: #2D333B; }
+.linha { display: flex; gap: 16px; flex-wrap: wrap; align-items: stretch; }
+.cartao { flex: 1 1 280px; border: 1px solid #dbeafe; border-radius: 16px; padding: 16px; background: #ffffff; display: flex; flex-direction: column; }
+.opcoes { margin-top: 10px; }
+body.noturno .cartao { background: #22272E; border-color: #2D333B; }
+.feedback { margin-top: 10px; padding: 10px; border-radius: 10px; display: none; font-size: 16px; }
+.feedback.certo { display: block; background: #dcfce7; color: #166534; }
+.feedback.errado { display: block; background: #fee2e2; color: #b91c1c; }
+.botao-pequeno { width: auto; display: inline-block; padding: 8px 14px; }
+#placar-quadro { display: none; text-align: center; border: 2px solid #1d4ed8; border-radius: 16px; padding: 10px 12px; margin: 10px 0; background: #eff6ff; }
+#placar-quadro.visivel { display: block; }
+#placar { font-weight: bold; font-size: 24px; margin: 4px 0; }
+#placar-frase { margin: 4px 0; }
+body.noturno #placar-quadro { background: #1B1F24; border-color: #79C0FF; }
+body.noturno .quadro-final { background: #1B1F24; border-color: #79C0FF; }
+@media (max-width: 700px) { .linha { flex-direction: column; } }
+</style>
+</head>
+<body>
+<div class="site">
+<p style="text-align: right; margin: 2px 0;"><button class="botao-pequeno" id="botao-modo" onclick="alternarModo()" title="Modo noturno / diurno">🌙</button></p>
+<header class="cabecalho">
+<h1>SimulaBank</h1>
+<p class="subtitulo">Simulador de golpes de Pix</p>
+<p class="aviso-ficticio">Banco fictício, criado apenas para este simulador educativo.</p>
+<p>Teste seus reflexos em 3 situações baseadas em golpes reais e aprenda a se proteger.</p>
+</header>
+
+<div class="linha">
+<div class="cartao" id="card1">
+<h2>Cenário 1 - Alerta de Segurança</h2>
+<p>Você recebe uma ligação de alguém dizendo que é do suporte do banco. A pessoa sabe seu nome, fala com pressa e diz que há um Pix suspeito de R$ 1.800,00 na sua conta. Para “cancelar”, ela pede um Pix de teste e que você confirme seus dados. O que você faz?</p>
+<div class="opcoes">
+<button data-correto="false" onclick="responder('card1', false, 'Ops, esse é o risco: Isso é golpe. Banco nenhum pede Pix de teste para cancelar outro Pix. Se você fizer esse Pix, o dinheiro vai para o golpista.', this)">Fazer o Pix de teste para cancelar o outro</button>
+<button data-correto="true" onclick="responder('card1', true, '✅ Correto! Banco nenhum pede senha ou Pix de teste. Desligue na hora e ligue para o número oficial no verso do cartão ou no app.', this)">Desligar e ligar para o banco pelo número oficial</button>
+<button data-correto="false" onclick="responder('card1', false, 'Ops, esse é o risco: Nunca confirme seus dados com quem ligou para você. O banco nunca pede senha nem dados por telefone.', this)">Confirmar meus dados para o atendente verificar</button>
+</div>
+<div class="feedback" id="feedback-card1"></div>
+</div>
+
+<div class="cartao" id="card2">
+<h2>Cenário 2 - QR Code adulterado</h2>
+<p>Você vai pagar R$ 89,90 com Pix em uma loja. Na maquininha, há um QR Code colado por cima da tela. Ao apontar a câmera, aparecem outro valor e um nome que você não reconhece. O vendedor diz que é normal e pede para confirmar logo. O que você faz?</p>
+<div class="opcoes">
+<button data-correto="false" onclick="responder('card2', false, 'Ops, esse é o risco: O vendedor dizer que é normal não torna o pagamento seguro. Se o nome e o valor não batem com a compra, o dinheiro vai para outra pessoa.', this)">Confirmo, porque o vendedor disse que é normal</button>
+<button data-correto="false" onclick="responder('card2', false, 'Ops, esse é o risco: Confira antes de pagar, não depois. Depois que o Pix sai, é muito mais difícil recuperar o valor.', this)">Pago e confiro o comprovante depois</button>
+<button data-correto="true" onclick="responder('card2', true, '✅ Correto! Antes de confirmar, sempre confira o nome de quem vai receber, o valor e a instituição. Se estiver diferente, não pague.', this)">Paro e confiro nome, valor e dados</button>
+</div>
+<div class="feedback" id="feedback-card2"></div>
+</div>
+
+<div class="cartao" id="card3">
+<h2>Cenário 3 - Encomenda retida</h2>
+<p>Você espera uma encomenda e recebe uma mensagem dizendo que ela está retida. Para liberar, é preciso pagar R$ 14,90 via Pix em um link. A mensagem diz que, se você não pagar agora, a encomenda volta. O que você faz?</p>
+<div class="opcoes">
+<button data-correto="false" onclick="responder('card3', false, 'Ops, esse é o risco: Transportadora não cobra taxa para liberar encomenda por link de mensagem. Esse link leva para um Pix do golpista.', this)">Pago a taxa, porque a encomenda é importante e o valor é pequeno</button>
+<button data-correto="true" onclick="responder('card3', true, '✅ Correto! Para acompanhar uma entrega, use só o site ou o app oficial da transportadora ou da loja. Nunca pague uma taxa por um link que chegou por mensagem.', this)">Ignoro o link e confiro no site oficial</button>
+<button data-correto="false" onclick="responder('card3', false, 'Ops, esse é o risco: Não responda a essa mensagem. É golpe, e responder pode confirmar para o golpista que o seu número está ativo.', this)">Respondo pedindo o código de rastreio</button>
+</div>
+<div class="feedback" id="feedback-card3"></div>
+</div>
+</div>
+
+<div id="placar-quadro">
+<p id="placar">Você acertou 0 de 3 cenários</p>
+<p id="placar-frase"></p>
+</div>
+
+<p id="refazer-wrap" style="text-align: center;"><button class="botao-pequeno" onclick="refazer()">Refazer teste</button></p>
+
+<div class="quadro-final">
+<h2>E se você já caiu no golpe?</h2>
+<ol>
+<li>Conteste na hora pelo app do banco, na área Pix, e peça o MED, o Mecanismo Especial de Devolução do Pix. O prazo é de até 80 dias, mas quanto antes, maior a chance de recuperar.
+<p>Saiba mais no site oficial do Banco Central: <a href="https://www.bcb.gov.br/estabilidadefinanceira/pix" target="_blank">Banco Central - Pix e MED</a></p></li>
+<li>Registre um boletim de ocorrência, com prints e comprovante.
+<p>Registre online no estado de São Paulo: <a href="https://delegaciaeletronica.policiacivil.sp.gov.br/ssp-de-cidadao/pages/comunicar-ocorrencia" target="_blank">Delegacia Eletrônica - Comunicar ocorrência</a><br>Se você é de outro estado, procure a delegacia online do seu próprio estado.</p></li>
+<li>Guarde tudo: comprovantes, prints e o número do protocolo.</li>
+<li>Nunca pague para “desbloquear” reembolso, isso é um segundo golpe.</li>
+</ol>
+</div>
+
+<footer class="rodape">Simulador educativo desenvolvido por Ana Caroline Mendes © 2026 — Prevenção a Fraudes & PLD/CFT.</footer>
+</div>
+
+<script>
+let acertos = 0;
+let respondidos = {};
+function responder(cardId, acertou, texto, botao) {
+  if (respondidos[cardId]) { return; }
+  respondidos[cardId] = true;
+  if (!acertou) {
+    let botaoCerto = document.querySelector('#' + cardId + ' button[data-correto="true"]');
+    if (botaoCerto) { texto = texto + '<br><strong>O certo era: ' + botaoCerto.textContent.trim() + '.</strong>'; }
+  }
+  let feedback = document.getElementById('feedback-' + cardId);
+  feedback.innerHTML = texto;
+  feedback.className = 'feedback ' + (acertou ? 'certo' : 'errado');
+  let botoes = document.querySelectorAll('#' + cardId + ' button');
+  botoes.forEach(function(b) {
+    b.disabled = true;
+    if (b.getAttribute('data-correto') === 'true') { b.classList.add('correto'); }
+    if (b === botao && !acertou) { b.classList.add('errado'); }
+  });
+  if (acertou) { acertos = acertos + 1; }
+  document.getElementById('placar').textContent = 'Você acertou ' + acertos + ' de 3 cenários';
+  if (Object.keys(respondidos).length === 3) {
+    let frase = '';
+    if (acertos === 3) { frase = 'Muito bem! Você reconheceu todos os golpes.'; }
+    else if (acertos === 2) { frase = 'Quase lá! Revise o cenário que errou.'; }
+    else { frase = 'Atenção! Releia as explicações, elas podem proteger seu dinheiro.'; }
+    document.getElementById('placar-frase').textContent = frase;
+    document.getElementById('placar-quadro').classList.add('visivel');
+    document.getElementById('refazer-wrap').classList.add('visivel');
+  }
+}
+function embaralhar(cardId) {
+  let card = document.getElementById(cardId);
+  let opcoes = card.querySelector('.opcoes');
+  let botoes = Array.from(opcoes.querySelectorAll('button'));
+  for (let i = botoes.length - 1; i > 0; i--) {
+    let j = Math.floor(Math.random() * (i + 1));
+    let temp = botoes[i]; botoes[i] = botoes[j]; botoes[j] = temp;
+  }
+  botoes.forEach(function(b) { opcoes.appendChild(b); });
+}
+function refazer() {
+  acertos = 0;
+  respondidos = {};
+  document.getElementById('placar').textContent = 'Você acertou 0 de 3 cenários';
+  document.getElementById('placar-frase').textContent = '';
+  document.getElementById('placar-quadro').classList.remove('visivel');
+  document.getElementById('refazer-wrap').classList.remove('visivel');
+  let caixas = document.querySelectorAll('.feedback');
+  caixas.forEach(function(caixa) { caixa.textContent = ''; caixa.className = 'feedback'; });
+  let botoes = document.querySelectorAll('.cartao button');
+  botoes.forEach(function(b) { b.classList.remove('correto', 'errado'); b.disabled = false; });
+  embaralhar('card1');
+  embaralhar('card2');
+  embaralhar('card3');
+}
+function alternarModo() {
+  document.body.classList.toggle('noturno');
+  let botao = document.getElementById('botao-modo');
+  botao.textContent = document.body.classList.contains('noturno') ? '☀️' : '🌙';
+}
+</script>
+</body>
+</html>
