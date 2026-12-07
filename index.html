@@ -68,34 +68,34 @@ body.noturno .quadro-final { background: #1B1F24; border-color: #79C0FF; }
 
 <div class="linha">
 <div class="cartao" id="card1">
-<h2>Cenário 1 - Alerta de Segurança</h2>
-<p>Você recebe uma ligação de alguém dizendo que é do suporte do banco. A pessoa sabe seu nome, fala com pressa e diz que há um Pix suspeito de R$ 1.800,00 na sua conta. Para “cancelar”, ela pede um Pix de teste e que você confirme seus dados. O que você faz?</p>
+<h2>Cenário 1 - A ligação do banco</h2>
+<p>Ligam dizendo ser do suporte do seu banco. Sabem seu nome e avisam, com pressa, de um Pix suspeito de R$ 1.800,00. Para “cancelar”, pedem um Pix de teste e a confirmação dos seus dados. O que você faz?</p>
 <div class="opcoes">
-<button data-correto="false" onclick="responder('card1', false, 'Ops, esse é o risco: Isso é golpe. Banco nenhum pede Pix de teste para cancelar outro Pix. Se você fizer esse Pix, o dinheiro vai para o golpista.', this)">Fazer o Pix de teste para cancelar o outro</button>
-<button data-correto="true" onclick="responder('card1', true, '✅ Correto! Banco nenhum pede senha ou Pix de teste. Desligue na hora e ligue para o número oficial no verso do cartão ou no app.', this)">Desligar e ligar para o banco pelo número oficial</button>
-<button data-correto="false" onclick="responder('card1', false, 'Ops, esse é o risco: Nunca confirme seus dados com quem ligou para você. O banco nunca pede senha nem dados por telefone.', this)">Confirmar meus dados para o atendente verificar</button>
+<button data-correto="false" onclick="responder('card1', false, 'Ops, esse é o risco: Não existe Pix de teste para cancelar outro. O dinheiro vai direto para o golpista.', this)">Faço o Pix de teste para cancelar o outro</button>
+<button data-correto="true" onclick="responder('card1', true, '✅ Correto! Banco não pede Pix de teste para cancelar transação. Procure o número oficial no app ou no cartão.', this)">Desligo e ligo para o banco pelo número oficial</button>
+<button data-correto="false" onclick="responder('card1', false, 'Ops, esse é o risco: Saber seu nome não prova que é o banco. Seus dados podem ser usados para acessar sua conta ou aplicar novos golpes.', this)">Confirmo meus dados para o atendente verificar</button>
 </div>
 <div class="feedback" id="feedback-card1"></div>
 </div>
 
 <div class="cartao" id="card2">
-<h2>Cenário 2 - QR Code adulterado</h2>
-<p>Você vai pagar R$ 89,90 com Pix em uma loja. Na maquininha, há um QR Code colado por cima da tela. Ao apontar a câmera, aparecem outro valor e um nome que você não reconhece. O vendedor diz que é normal e pede para confirmar logo. O que você faz?</p>
+<h2>Cenário 2 - Pagamento na loja</h2>
+<p>Na loja, há um QR Code colado na maquininha. Ao escanear para pagar R$ 89,90, aparecem outro valor e um nome desconhecido. O vendedor diz que é normal. O que você faz?</p>
 <div class="opcoes">
-<button data-correto="false" onclick="responder('card2', false, 'Ops, esse é o risco: O vendedor dizer que é normal não torna o pagamento seguro. Se o nome e o valor não batem com a compra, o dinheiro vai para outra pessoa.', this)">Confirmo, porque o vendedor disse que é normal</button>
+<button data-correto="false" onclick="responder('card2', false, 'Ops, esse é o risco: A palavra do vendedor não muda quem vai receber. Nome desconhecido e valor diferente são sinais de alerta.', this)">Confirmo, porque o vendedor disse que é normal</button>
 <button data-correto="false" onclick="responder('card2', false, 'Ops, esse é o risco: Confira antes de pagar, não depois. Depois que o Pix sai, é muito mais difícil recuperar o valor.', this)">Pago e confiro o comprovante depois</button>
-<button data-correto="true" onclick="responder('card2', true, '✅ Correto! Antes de confirmar, sempre confira o nome de quem vai receber, o valor e a instituição. Se estiver diferente, não pague.', this)">Paro e confiro nome, valor e dados</button>
+<button data-correto="true" onclick="responder('card2', true, '✅ Correto! Se o nome ou o valor não batem, não pague. O QR Code pode ter sido trocado.', this)">Não pago e aviso a loja sobre o QR Code</button>
 </div>
 <div class="feedback" id="feedback-card2"></div>
 </div>
 
 <div class="cartao" id="card3">
-<h2>Cenário 3 - Encomenda retida</h2>
-<p>Você espera uma encomenda e recebe uma mensagem dizendo que ela está retida. Para liberar, é preciso pagar R$ 14,90 via Pix em um link. A mensagem diz que, se você não pagar agora, a encomenda volta. O que você faz?</p>
+<h2>Cenário 3 - Sua encomenda</h2>
+<p>Você está esperando uma encomenda e recebe este SMS: “Seu pedido está retido. Pague R$ 14,90 via Pix hoje para liberar a entrega, ou ele será devolvido.” Logo abaixo, há um link. O que você faz?</p>
 <div class="opcoes">
-<button data-correto="false" onclick="responder('card3', false, 'Ops, esse é o risco: Transportadora não cobra taxa para liberar encomenda por link de mensagem. Esse link leva para um Pix do golpista.', this)">Pago a taxa, porque a encomenda é importante e o valor é pequeno</button>
-<button data-correto="true" onclick="responder('card3', true, '✅ Correto! Para acompanhar uma entrega, use só o site ou o app oficial da transportadora ou da loja. Nunca pague uma taxa por um link que chegou por mensagem.', this)">Ignoro o link e confiro no site oficial</button>
-<button data-correto="false" onclick="responder('card3', false, 'Ops, esse é o risco: Não responda a essa mensagem. É golpe, e responder pode confirmar para o golpista que o seu número está ativo.', this)">Respondo pedindo o código de rastreio</button>
+<button data-correto="false" onclick="responder('card3', false, 'Ops, esse é o risco: O valor baixo serve para você não desconfiar. O link pode roubar seu dinheiro e seus dados.', this)">Pago a taxa, porque o valor é pequeno</button>
+<button data-correto="true" onclick="responder('card3', true, '✅ Correto! Acompanhe a entrega só pelo site ou app oficial da loja ou da transportadora.', this)">Ignoro o link e confiro no site oficial</button>
+<button data-correto="false" onclick="responder('card3', false, 'Ops, esse é o risco: “Só olhar” já pode levar você a um site falso, com a cara da transportadora, feito para roubar seus dados ou cobrar uma taxa.', this)">Abro o link só para conferir se é o meu pedido</button>
 </div>
 <div class="feedback" id="feedback-card3"></div>
 </div>
@@ -114,7 +114,7 @@ body.noturno .quadro-final { background: #1B1F24; border-color: #79C0FF; }
 <li>Conteste na hora pelo app do banco, na área Pix, e peça o MED, o Mecanismo Especial de Devolução do Pix. O prazo é de até 80 dias, mas quanto antes, maior a chance de recuperar.
 <p>Saiba mais no site oficial do Banco Central: <a href="https://www.bcb.gov.br/estabilidadefinanceira/pix" target="_blank">Banco Central - Pix e MED</a></p></li>
 <li>Registre um boletim de ocorrência, com prints e comprovante.
-<p>Registre online no estado de São Paulo: <a href="https://delegaciaeletronica.policiacivil.sp.gov.br/ssp-de-cidadao/pages/comunicar-ocorrencia" target="_blank">Delegacia Eletrônica - Comunicar ocorrência</a><br>Se você é de outro estado, procure a delegacia online do seu próprio estado.</p></li>
+<p>Registre online no estado de São Paulo: <a href="https://delegaciadigital.policia-civil.sp.gov.br/" target="_blank">Delegacia Digital - Comunicar ocorrência</a><br>Se você é de outro estado, procure a delegacia online do seu próprio estado.</p></li>
 <li>Guarde tudo: comprovantes, prints e o número do protocolo.</li>
 <li>Nunca pague para “desbloquear” reembolso, isso é um segundo golpe.</li>
 </ol>
