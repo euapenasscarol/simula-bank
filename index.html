@@ -21,14 +21,14 @@ body.noturno .rodape { color: #94a3b8; }
 .quadro-final li { margin-bottom: 12px; }
 #refazer-wrap { display: none; }
 #refazer-wrap.visivel { display: block; }
+#continuar-wrap { display: none; text-align: center; margin: 12px 0; }
+#continuar-wrap.visivel { display: block; }
 body.noturno { background: #121417; color: #E6EDF3; }
 body.noturno h1, body.noturno h2 { color: #79C0FF; }
 body.noturno a { color: #79C0FF; }
 body.noturno button { background: #2B313A; color: #E6EDF3; border-color: #3E4652; }
 body.noturno button.correto { background: #14301f; border-color: #2ea043; color: #7ee2a8; }
 body.noturno button.errado { background: #3d1f1f; border-color: #c0392b; color: #ffb4a8; }
-body.noturno .feedback.certo { background: #14301f; color: #7ee2a8; }
-body.noturno .feedback.errado { background: #3d1f1f; color: #ffb4a8; }
 h1 { color: #1d4ed8; margin: 4px 0; }
 h2 { color: #1d4ed8; font-size: 20px; font-weight: 600; }
 p { font-size: 16px; }
@@ -47,13 +47,21 @@ body.noturno .cartao { background: #22272E; border-color: #2D333B; }
 .feedback.certo { display: block; background: #dcfce7; color: #166534; }
 .feedback.errado { display: block; background: #fee2e2; color: #b91c1c; }
 .botao-pequeno { width: auto; display: inline-block; padding: 8px 14px; }
+.botao-destaque { width: auto; display: inline-block; padding: 10px 18px; background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; text-align: center; }
+.botao-contorno { width: auto; display: inline-block; padding: 10px 18px; background: #ffffff; color: #1d4ed8; border: 1px solid #1d4ed8; text-align: center; }
+body.noturno .botao-contorno { background: transparent; color: #79C0FF; border-color: #79C0FF; }
+.bolinhas { display: flex; justify-content: center; gap: 8px; margin: 8px 0; }
+.bolinha { width: 12px; height: 12px; border-radius: 50%; background: #cbd5e1; border: 1px solid #94a3b8; display: inline-block; }
+.bolinha.ativa { background: #1d4ed8; border-color: #1d4ed8; }
+.botoes-rodada { display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
+.botoes-rodada button { width: auto; }
 #placar-quadro { display: none; text-align: center; border: 2px solid #1d4ed8; border-radius: 16px; padding: 10px 12px; margin: 10px 0; background: #eff6ff; }
 #placar-quadro.visivel { display: block; }
 #placar { font-weight: bold; font-size: 24px; margin: 4px 0; }
 #placar-frase { margin: 4px 0; }
 body.noturno #placar-quadro { background: #1B1F24; border-color: #79C0FF; }
 body.noturno .quadro-final { background: #1B1F24; border-color: #79C0FF; }
-@media (max-width: 700px) { .linha { flex-direction: column; } }
+@media (max-width: 700px) { .linha { flex-direction: column; } .botoes-rodada { flex-direction: column; } .botoes-rodada button { width: 100%; } }
 </style>
 </head>
 <body>
@@ -63,50 +71,24 @@ body.noturno .quadro-final { background: #1B1F24; border-color: #79C0FF; }
 <h1>SimulaBank</h1>
 <p class="subtitulo">Simulador de golpes de Pix</p>
 <p class="aviso-ficticio">Banco fictício, criado apenas para este simulador educativo.</p>
-<p>Teste seus reflexos em 3 situações baseadas em golpes reais e aprenda a se proteger.</p>
+<p>Teste seus reflexos em 3 rodadas, com 9 situações baseadas em golpes reais, e aprenda a se proteger.</p>
 </header>
 
-<div class="linha">
-<div class="cartao" id="card1">
-<h2>Cenário 1 - A ligação do banco</h2>
-<p>Ligam dizendo ser do suporte do seu banco. Sabem seu nome e avisam, com pressa, de um Pix suspeito de R$ 1.800,00. Para “cancelar”, pedem um Pix de teste e a confirmação dos seus dados. O que você faz?</p>
-<div class="opcoes">
-<button data-correto="false" onclick="responder('card1', false, 'Ops, esse é o risco: Não existe Pix de teste para cancelar outro. O dinheiro vai direto para o golpista.', this)">Faço o Pix de teste para cancelar o outro</button>
-<button data-correto="true" onclick="responder('card1', true, '✅ Correto! Banco não pede Pix de teste para cancelar transação. Procure o número oficial no app ou no cartão.', this)">Desligo e ligo para o banco pelo número oficial</button>
-<button data-correto="false" onclick="responder('card1', false, 'Ops, esse é o risco: Saber seu nome não prova que é o banco. Seus dados podem ser usados para acessar sua conta ou aplicar novos golpes.', this)">Confirmo meus dados para o atendente verificar</button>
-</div>
-<div class="feedback" id="feedback-card1"></div>
-</div>
-
-<div class="cartao" id="card2">
-<h2>Cenário 2 - Pagamento na loja</h2>
-<p>Na loja, há um QR Code colado na maquininha. Ao escanear para pagar R$ 89,90, aparecem outro valor e um nome desconhecido. O vendedor diz que é normal. O que você faz?</p>
-<div class="opcoes">
-<button data-correto="false" onclick="responder('card2', false, 'Ops, esse é o risco: A palavra do vendedor não muda quem vai receber. Nome desconhecido e valor diferente são sinais de alerta.', this)">Confirmo, porque o vendedor disse que é normal</button>
-<button data-correto="false" onclick="responder('card2', false, 'Ops, esse é o risco: Confira antes de pagar, não depois. Depois que o Pix sai, é muito mais difícil recuperar o valor.', this)">Pago e confiro o comprovante depois</button>
-<button data-correto="true" onclick="responder('card2', true, '✅ Correto! Se o nome ou o valor não batem, não pague. O QR Code pode ter sido trocado.', this)">Não pago e aviso a loja sobre o QR Code</button>
-</div>
-<div class="feedback" id="feedback-card2"></div>
-</div>
-
-<div class="cartao" id="card3">
-<h2>Cenário 3 - Sua encomenda</h2>
-<p>Você está esperando uma encomenda e recebe este SMS: “Seu pedido está retido. Pague R$ 14,90 via Pix hoje para liberar a entrega, ou ele será devolvido.” Logo abaixo, há um link. O que você faz?</p>
-<div class="opcoes">
-<button data-correto="false" onclick="responder('card3', false, 'Ops, esse é o risco: O valor baixo serve para você não desconfiar. O link pode roubar seu dinheiro e seus dados.', this)">Pago a taxa, porque o valor é pequeno</button>
-<button data-correto="true" onclick="responder('card3', true, '✅ Correto! Acompanhe a entrega só pelo site ou app oficial da loja ou da transportadora.', this)">Ignoro o link e confiro no site oficial</button>
-<button data-correto="false" onclick="responder('card3', false, 'Ops, esse é o risco: “Só olhar” já pode levar você a um site falso, com a cara da transportadora, feito para roubar seus dados ou cobrar uma taxa.', this)">Abro o link só para conferir se é o meu pedido</button>
-</div>
-<div class="feedback" id="feedback-card3"></div>
-</div>
-</div>
+<h2 id="rodada-titulo" style="text-align: center;">Rodada 1 de 3</h2>
+<div class="linha" id="linha-cenarios"></div>
 
 <div id="placar-quadro">
+<div class="bolinhas" id="progresso"><span class="bolinha"></span><span class="bolinha"></span><span class="bolinha"></span></div>
 <p id="placar">Você acertou 0 de 3 cenários</p>
 <p id="placar-frase"></p>
+<p id="pergunta-continuar" style="font-weight: 600; display: none;">Quer continuar para a próxima rodada?</p>
+<div class="botoes-rodada" id="botoes-rodada" style="display: none;">
+<button class="botao-destaque" id="botao-continuar" onclick="continuar()">Continuar →</button>
+<button class="botao-contorno" id="botao-encerrar" onclick="encerrar()">Encerrar por aqui</button>
+</div>
 </div>
 
-<p id="refazer-wrap" style="text-align: center;"><button class="botao-pequeno" onclick="refazer()">Refazer teste</button></p>
+<p id="refazer-wrap" style="text-align: center;"><button class="botao-pequeno" id="botao-refazer" onclick="refazer()">Refazer teste</button></p>
 
 <div class="quadro-final">
 <h2>E se você já caiu no golpe?</h2>
@@ -124,66 +106,239 @@ body.noturno .quadro-final { background: #1B1F24; border-color: #79C0FF; }
 </div>
 
 <script>
-let acertos = 0;
+const RODADAS = [
+  [
+    {
+      titulo: "Cenário 1 - A ligação do banco",
+      texto: "Ligam dizendo ser do suporte do seu banco. Sabem seu nome e avisam, com pressa, de um Pix suspeito de R$ 1.800,00. Para “cancelar”, pedem um Pix de teste e a confirmação dos seus dados. O que você faz?",
+      opcoes: [
+        { texto: "Faço o Pix de teste para cancelar o outro", correto: false, mensagem: "Ops, esse é o risco: Não existe Pix de teste para cancelar outro. O dinheiro vai direto para o golpista." },
+        { texto: "Desligo e ligo para o banco pelo número oficial", correto: true, mensagem: "✅ Correto! Banco não pede Pix de teste para cancelar transação. Procure o número oficial no app ou no cartão." },
+        { texto: "Confirmo meus dados para o atendente verificar", correto: false, mensagem: "Ops, esse é o risco: Saber seu nome não prova que é o banco. Seus dados podem ser usados para acessar sua conta ou aplicar novos golpes." }
+      ]
+    },
+    {
+      titulo: "Cenário 2 - Pagamento na loja",
+      texto: "Na loja, há um QR Code colado na maquininha. Ao escanear para pagar R$ 89,90, aparecem outro valor e um nome desconhecido. O vendedor diz que é normal. O que você faz?",
+      opcoes: [
+        { texto: "Confirmo, porque o vendedor disse que é normal", correto: false, mensagem: "Ops, esse é o risco: A palavra do vendedor não muda quem vai receber. Nome desconhecido e valor diferente são sinais de alerta." },
+        { texto: "Pago e confiro o comprovante depois", correto: false, mensagem: "Ops, esse é o risco: Confira antes de pagar, não depois. Depois que o Pix sai, é muito mais difícil recuperar o valor." },
+        { texto: "Não pago e aviso a loja sobre o QR Code", correto: true, mensagem: "✅ Correto! Se o nome ou o valor não batem, não pague. O QR Code pode ter sido trocado." }
+      ]
+    },
+    {
+      titulo: "Cenário 3 - Sua encomenda",
+      texto: "Você está esperando uma encomenda e recebe este SMS: “Seu pedido está retido. Pague R$ 14,90 via Pix hoje para liberar a entrega, ou ele será devolvido.” Logo abaixo, há um link. O que você faz?",
+      opcoes: [
+        { texto: "Pago a taxa, porque o valor é pequeno", correto: false, mensagem: "Ops, esse é o risco: O valor baixo serve para você não desconfiar. O link pode roubar seu dinheiro e seus dados." },
+        { texto: "Ignoro o link e confiro no site oficial", correto: true, mensagem: "✅ Correto! Acompanhe a entrega só pelo site ou app oficial da loja ou da transportadora." },
+        { texto: "Abro o link só para conferir se é o meu pedido", correto: false, mensagem: "Ops, esse é o risco: “Só olhar” já pode levar você a um site falso, com a cara da transportadora, feito para roubar seus dados ou cobrar uma taxa." }
+      ]
+    }
+  ],
+  [
+    {
+      titulo: "Cenário 4 - A fatura por e-mail",
+      texto: "Chega um boleto por e-mail dizendo que sua fatura venceu. O valor está parecido com o de sempre, mas o beneficiário é um nome que você não reconhece. O que você faz?",
+      opcoes: [
+        { texto: "Pago, porque o valor está parecido com o de sempre", correto: false, mensagem: "Ops, esse é o risco: O valor parecido serve para você não desconfiar. Se pagar, o dinheiro vai para o golpista." },
+        { texto: "Não pago e confiro a fatura no app oficial", correto: true, mensagem: "✅ Correto! Antes de pagar, confira a fatura no app ou site oficial. Beneficiário desconhecido é sinal de golpe." },
+        { texto: "Ligo para o número que está no boleto para confirmar", correto: false, mensagem: "Ops, esse é o risco: O número no boleto falso é do golpista. Confirme sempre pelo número oficial do banco ou da empresa." }
+      ]
+    },
+    {
+      titulo: "Cenário 5 - Mensagem de um número novo",
+      texto: "Você recebe uma mensagem de um número novo, dizendo ser seu filho. Ele diz que trocou de celular e pede um Pix urgente para pagar uma conta. O que você faz?",
+      opcoes: [
+        { texto: "Mando o Pix, porque ele está com pressa", correto: false, mensagem: "Ops, esse é o risco: Pressa é a principal arma do golpista. Um Pix enviado não volta fácil." },
+        { texto: "Ligo para o número antigo dele para confirmar", correto: true, mensagem: "✅ Correto! Antes de mandar Pix, confirme por outro canal, ligando ou falando pessoalmente." },
+        { texto: "Respondo pedindo uma foto dele para confirmar", correto: false, mensagem: "Ops, esse é o risco: Foto pode ser copiada da internet ou de rede social. Confirme por ligação, não por mensagem." }
+      ]
+    },
+    {
+      titulo: "Cenário 6 - O anúncio de empréstimo",
+      texto: "Você vê um anúncio de empréstimo rápido, sem consulta, com taxa baixa. Para liberar, pedem um Pix de R$ 199,00 como taxa de cadastro. O que você faz?",
+      opcoes: [
+        { texto: "Pago a taxa, porque o valor é pequeno e o empréstimo é grande", correto: false, mensagem: "Ops, esse é o risco: Essa taxa é o golpe. Depois que você paga, o golpista some e o empréstimo nunca chega." },
+        { texto: "Mando meus documentos para agilizar a liberação", correto: false, mensagem: "Ops, esse é o risco: Seus documentos podem ser usados para abrir contas e fazer empréstimos no seu nome." },
+        { texto: "Não pago e procuro uma instituição autorizada pelo Banco Central", correto: true, mensagem: "✅ Correto! Empréstimo de verdade não pede Pix antecipado para liberar o dinheiro." }
+      ]
+    }
+  ],
+  [
+    {
+      titulo: "Cenário 7 - A proposta no Instagram",
+      texto: "Um “especialista” te chama no Instagram prometendo dobrar seu dinheiro em 7 dias com Pix. Ele mostra prints de lucros de outros clientes. O que você faz?",
+      opcoes: [
+        { texto: "Invisto um valor pequeno para testar", correto: false, mensagem: "Ops, esse é o risco: No começo ele até devolve um pouco, para você confiar e investir mais. Depois some com tudo." },
+        { texto: "Ignoro e denuncio o perfil", correto: true, mensagem: "✅ Correto! Promessa de dinheiro dobrado, rápido e garantido é sinal de golpe. Prints de lucro podem ser falsos." },
+        { texto: "Peço o CNPJ da empresa para confirmar", correto: false, mensagem: "Ops, esse é o risco: CNPJ pode ser falso ou de outra empresa. Investimento de verdade não é oferecido por mensagem no Instagram." }
+      ]
+    },
+    {
+      titulo: "Cenário 8 - A conta invadida",
+      texto: "Você recebe uma ligação dizendo que sua conta foi invadida. Pedem para você instalar um aplicativo de acesso remoto para “proteger” sua conta. O que você faz?",
+      opcoes: [
+        { texto: "Instalo o aplicativo, porque quero proteger minha conta", correto: false, mensagem: "Ops, esse é o risco: Com acesso remoto, o golpista vê sua tela, suas senhas e faz Pix da sua conta." },
+        { texto: "Não instalo nada e ligo para o banco pelo número oficial", correto: true, mensagem: "✅ Correto! Banco nunca pede para instalar aplicativo por ligação. Isso dá controle do seu celular ao golpista." },
+        { texto: "Instalo, mas não passo minha senha para ninguém", correto: false, mensagem: "Ops, esse é o risco: Com acesso remoto, o golpista pode ver ou controlar seu celular, mesmo sem você ditar a senha." }
+      ]
+    },
+    {
+      titulo: "Cenário 9 - A venda online",
+      texto: "Você vende um produto na internet. O comprador manda um comprovante de Pix e pede para enviar o produto logo. No seu app, o valor ainda não entrou. O que você faz?",
+      opcoes: [
+        { texto: "Envio o produto, porque o comprovante parece verdadeiro", correto: false, mensagem: "Ops, esse é o risco: Comprovante falso é fácil de montar. Se enviar, você perde o produto e o dinheiro." },
+        { texto: "Espero o dinheiro entrar no meu app antes de enviar", correto: true, mensagem: "✅ Correto! Comprovante pode ser falso. Só envie depois que o valor aparecer no seu extrato." },
+        { texto: "Peço para ele mandar outro comprovante", correto: false, mensagem: "Ops, esse é o risco: Outro comprovante pode ser falso também. O que vale é o dinheiro no seu app, não a imagem." }
+      ]
+    }
+  ]
+];
+
+let rodadaAtual = 0;
+let acertosRodada = 0;
+let acertosTotal = 0;
 let respondidos = {};
-function responder(cardId, acertou, texto, botao) {
-  if (respondidos[cardId]) { return; }
-  respondidos[cardId] = true;
-  if (!acertou) {
-    let botaoCerto = document.querySelector('#' + cardId + ' button[data-correto="true"]');
-    if (botaoCerto) { texto = texto + '<br><strong>O certo era: ' + botaoCerto.textContent.trim() + '.</strong>'; }
+
+function embaralhar(lista) {
+  let a = lista.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    let j = Math.floor(Math.random() * (i + 1));
+    let temp = a[i]; a[i] = a[j]; a[j] = temp;
   }
-  let feedback = document.getElementById('feedback-' + cardId);
+  return a;
+}
+
+function renderizarRodada() {
+  document.getElementById('rodada-titulo').textContent = 'Rodada ' + (rodadaAtual + 1) + ' de 3';
+  let linha = document.getElementById('linha-cenarios');
+  linha.innerHTML = '';
+  RODADAS[rodadaAtual].forEach(function(cenario, idx) {
+    let card = document.createElement('div');
+    card.className = 'cartao';
+    card.id = 'card' + idx;
+    let h2 = document.createElement('h2');
+    h2.textContent = cenario.titulo;
+    let p = document.createElement('p');
+    p.textContent = cenario.texto;
+    let opcoesDiv = document.createElement('div');
+    opcoesDiv.className = 'opcoes';
+    embaralhar(cenario.opcoes).forEach(function(op) {
+      let b = document.createElement('button');
+      b.textContent = op.texto;
+      b.setAttribute('data-correto', op.correto ? 'true' : 'false');
+      b.addEventListener('click', function() { responder(idx, op, b); });
+      opcoesDiv.appendChild(b);
+    });
+    let feedback = document.createElement('div');
+    feedback.className = 'feedback';
+    feedback.id = 'feedback-card' + idx;
+    card.appendChild(h2);
+    card.appendChild(p);
+    card.appendChild(opcoesDiv);
+    card.appendChild(feedback);
+    linha.appendChild(card);
+  });
+}
+
+function responder(idx, op, botao) {
+  if (respondidos[idx]) { return; }
+  respondidos[idx] = true;
+  let texto = op.mensagem;
+  if (!op.correto) {
+    let certa = RODADAS[rodadaAtual][idx].opcoes.find(function(o) { return o.correto; });
+    texto = texto + '<br><strong>O certo era: ' + certa.texto + '.</strong>';
+  }
+  let feedback = document.getElementById('feedback-card' + idx);
   feedback.innerHTML = texto;
-  feedback.className = 'feedback ' + (acertou ? 'certo' : 'errado');
-  let botoes = document.querySelectorAll('#' + cardId + ' button');
+  feedback.className = 'feedback ' + (op.correto ? 'certo' : 'errado');
+  let botoes = document.querySelectorAll('#card' + idx + ' button');
   botoes.forEach(function(b) {
     b.disabled = true;
     if (b.getAttribute('data-correto') === 'true') { b.classList.add('correto'); }
-    if (b === botao && !acertou) { b.classList.add('errado'); }
+    if (b === botao && !op.correto) { b.classList.add('errado'); }
   });
-  if (acertou) { acertos = acertos + 1; }
-  document.getElementById('placar').textContent = 'Você acertou ' + acertos + ' de 3 cenários';
+  if (op.correto) { acertosRodada = acertosRodada + 1; acertosTotal = acertosTotal + 1; }
   if (Object.keys(respondidos).length === 3) {
-    let frase = '';
-    if (acertos === 3) { frase = 'Muito bem! Você reconheceu todos os golpes.'; }
-    else if (acertos === 2) { frase = 'Quase lá! Revise o cenário que errou.'; }
-    else { frase = 'Atenção! Releia as explicações, elas podem proteger seu dinheiro.'; }
-    document.getElementById('placar-frase').textContent = frase;
+    atualizarBolinhas();
+    let ultima = rodadaAtual === 2;
+    if (ultima) {
+      document.getElementById('placar').textContent = 'Você acertou ' + acertosTotal + ' de 9 cenários';
+      let frase = '';
+      if (acertosTotal >= 8) { frase = 'Muito bem! Você reconheceu quase todos os golpes.'; }
+      else if (acertosTotal >= 6) { frase = 'Quase lá! Revise os cenários que errou.'; }
+      else { frase = 'Atenção! Releia as explicações, elas podem proteger seu dinheiro.'; }
+      document.getElementById('placar-frase').textContent = frase;
+      document.getElementById('pergunta-continuar').style.display = 'none';
+      document.getElementById('botoes-rodada').style.display = 'none';
+      document.getElementById('botao-refazer').textContent = 'Refazer teste';
+      document.getElementById('refazer-wrap').classList.add('visivel');
+    } else {
+      document.getElementById('placar').textContent = 'Você acertou ' + acertosRodada + ' de 3 cenários';
+      let frase = '';
+      if (acertosRodada === 3) { frase = 'Muito bem! Você reconheceu todos os golpes.'; }
+      else if (acertosRodada === 2) { frase = 'Quase lá! Revise o cenário que errou.'; }
+      else { frase = 'Atenção! Releia as explicações, elas podem proteger seu dinheiro.'; }
+      document.getElementById('placar-frase').textContent = frase;
+      document.getElementById('pergunta-continuar').style.display = 'block';
+      document.getElementById('botoes-rodada').style.display = 'flex';
+    }
     document.getElementById('placar-quadro').classList.add('visivel');
-    document.getElementById('refazer-wrap').classList.add('visivel');
   }
 }
-function embaralhar(cardId) {
-  let card = document.getElementById(cardId);
-  let opcoes = card.querySelector('.opcoes');
-  let botoes = Array.from(opcoes.querySelectorAll('button'));
-  for (let i = botoes.length - 1; i > 0; i--) {
-    let j = Math.floor(Math.random() * (i + 1));
-    let temp = botoes[i]; botoes[i] = botoes[j]; botoes[j] = temp;
-  }
-  botoes.forEach(function(b) { opcoes.appendChild(b); });
+
+function atualizarBolinhas() {
+  let bolinhas = document.querySelectorAll('#progresso .bolinha');
+  bolinhas.forEach(function(b, i) {
+    if (i <= rodadaAtual) { b.classList.add('ativa'); } else { b.classList.remove('ativa'); }
+  });
 }
-function refazer() {
-  acertos = 0;
+
+function encerrar() {
+  let totalRespondidos = (rodadaAtual + 1) * 3;
+  document.getElementById('placar').textContent = 'Você acertou ' + acertosTotal + ' de ' + totalRespondidos + ' cenários';
+  document.getElementById('placar-frase').textContent = 'Obrigada por participar!';
+  document.getElementById('pergunta-continuar').style.display = 'none';
+  document.getElementById('botoes-rodada').style.display = 'none';
+  document.getElementById('botao-refazer').textContent = 'Refazer teste';
+  document.getElementById('refazer-wrap').classList.add('visivel');
+}
+
+function continuar() {
+  if (rodadaAtual >= 2) { return; }
+  rodadaAtual = rodadaAtual + 1;
+  acertosRodada = 0;
   respondidos = {};
-  document.getElementById('placar').textContent = 'Você acertou 0 de 3 cenários';
-  document.getElementById('placar-frase').textContent = '';
   document.getElementById('placar-quadro').classList.remove('visivel');
+  document.getElementById('pergunta-continuar').style.display = 'none';
+  document.getElementById('botoes-rodada').style.display = 'none';
   document.getElementById('refazer-wrap').classList.remove('visivel');
-  let caixas = document.querySelectorAll('.feedback');
-  caixas.forEach(function(caixa) { caixa.textContent = ''; caixa.className = 'feedback'; });
-  let botoes = document.querySelectorAll('.cartao button');
-  botoes.forEach(function(b) { b.classList.remove('correto', 'errado'); b.disabled = false; });
-  embaralhar('card1');
-  embaralhar('card2');
-  embaralhar('card3');
+  renderizarRodada();
+  document.getElementById('rodada-titulo').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
+
+function refazer() {
+  rodadaAtual = 0;
+  acertosRodada = 0;
+  acertosTotal = 0;
+  respondidos = {};
+  document.getElementById('placar-quadro').classList.remove('visivel');
+  document.getElementById('pergunta-continuar').style.display = 'none';
+  document.getElementById('botoes-rodada').style.display = 'none';
+  document.getElementById('refazer-wrap').classList.remove('visivel');
+  atualizarBolinhas();
+  renderizarRodada();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 function alternarModo() {
   document.body.classList.toggle('noturno');
   let botao = document.getElementById('botao-modo');
   botao.textContent = document.body.classList.contains('noturno') ? '☀️' : '🌙';
 }
+
+renderizarRodada();
 </script>
 </body>
 </html>
