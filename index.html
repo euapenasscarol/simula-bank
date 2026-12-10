@@ -2,14 +2,16 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SimulaBank - Simulador</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 html { font-family: 'Inter', Arial, sans-serif; }
 body { background: #ffffff; font-family: 'Inter', Arial, sans-serif; font-size: 16px; line-height: 1.5; color: #0f172a; margin: 0; padding: 20px; }
 * { font-family: 'Inter', Arial, sans-serif; }
+[hidden] { display: none !important; }
 .subtitulo { font-size: 24px; font-weight: 600; margin: 8px 0; }
 .aviso-ficticio { font-size: 14px; color: #475569; margin: 4px 0; }
 body.noturno .aviso-ficticio { color: #ffffff; }
@@ -62,15 +64,56 @@ body.noturno .botao-contorno { background: transparent; color: #79C0FF; border-c
 body.noturno #placar-quadro { background: #1B1F24; border-color: #79C0FF; }
 body.noturno .quadro-final { background: #1B1F24; border-color: #79C0FF; }
 @media (max-width: 700px) { .linha { flex-direction: column; } .botoes-rodada { flex-direction: column; } .botoes-rodada button { width: 100%; } body { padding: 12px; } .site { padding: 14px; } .quadro-final { padding: 14px; } .quadro-final ol { padding-left: 24px; } }
+
+/* ===== Versão para a família (tudo dentro de #modo-familia) ===== */
+#modo-familia { max-width: 760px; padding: 24px; font-size: 22px; line-height: 1.6; color: #0f172a; }
+#modo-familia h1 { font-size: 36px; text-align: center; }
+#modo-familia h2 { font-size: 28px; margin: 8px 0 12px 0; line-height: 1.3; font-weight: 700; }
+#modo-familia p { font-size: 22px; margin: 0 0 16px 0; }
+#modo-familia .f-topo { text-align: center; margin-bottom: 16px; }
+#modo-familia .f-sub { font-size: 24px; font-weight: 600; margin: 4px 0; }
+#modo-familia .f-aviso { font-size: 18px; color: #475569; margin: 4px 0; }
+#modo-familia .f-passo { text-align: center; font-size: 20px; font-weight: 600; color: #1e40af; margin-bottom: 8px; }
+#modo-familia .f-situacao { font-size: 24px; background: #eff6ff; border: 2px solid #93c5fd; border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+#modo-familia .f-pergunta { font-weight: 700; font-size: 26px; margin: 16px 0 0 0; }
+#modo-familia button, #modo-familia .f-link { display: block; width: 100%; min-height: 68px; padding: 14px 18px; margin: 12px 0; border-radius: 14px; font-size: 24px; font-weight: 600; text-align: center; cursor: pointer; line-height: 1.4; }
+#modo-familia .f-opcao { background: #ffffff; color: #1e40af; border: 3px solid #1d4ed8; }
+#modo-familia .f-opcao:hover { background: #eff6ff; }
+#modo-familia .f-opcao:disabled { cursor: default; }
+#modo-familia .f-opcao.certo { background: #dcfce7; border-color: #15803d; color: #14532d; }
+#modo-familia .f-opcao.errado { background: #fee2e2; border-color: #b91c1c; color: #7f1d1d; }
+#modo-familia .f-principal { background: #1d4ed8; color: #ffffff; border: 3px solid #1d4ed8; }
+#modo-familia .f-contorno { background: #ffffff; color: #1d4ed8; border: 3px solid #1d4ed8; }
+#modo-familia button:focus-visible { outline: 4px solid #f59e0b; outline-offset: 2px; }
+#modo-familia .f-resultado { display: none; margin-top: 20px; }
+#modo-familia .f-resultado.visivel { display: block; }
+#modo-familia .f-veredito { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+#modo-familia .f-veredito.certo { color: #15803d; }
+#modo-familia .f-veredito.errado { color: #b91c1c; }
+#modo-familia .f-regra { background: #fef3c7; border: 4px solid #f59e0b; border-radius: 16px; padding: 18px 20px; margin: 16px 0; font-size: 28px; font-weight: 700; line-height: 1.4; color: #451a03; }
+#modo-familia .f-regra small { display: block; font-size: 20px; font-weight: 600; margin-bottom: 6px; }
+#modo-familia .f-tela { display: none; }
+#modo-familia .f-tela.visivel { display: block; }
+#modo-familia .f-lista { padding-left: 32px; }
+#modo-familia .f-lista li { margin-bottom: 16px; font-weight: 600; }
+#modo-familia .f-ajuda { background: #eff6ff; border: 2px solid #1d4ed8; border-radius: 16px; padding: 18px 20px; margin: 24px 0 8px 0; font-size: 22px; }
+#modo-familia .f-ajuda ol { padding-left: 28px; margin: 8px 0 0 0; }
+#modo-familia .f-ajuda li { margin-bottom: 10px; }
+#modo-familia .rodape { font-size: 16px; }
+@media (max-width: 600px) { #modo-familia { padding: 16px; border-radius: 18px; } #modo-familia h1 { font-size: 32px; } #modo-familia h2 { font-size: 25px; } #modo-familia p, #modo-familia .f-situacao { font-size: 21px; } #modo-familia .f-regra { font-size: 25px; } }
+@media print { body { padding: 0; } #modo-completo { display: none !important; } #modo-familia { border: none; box-shadow: none; max-width: none; font-size: 18px; } #modo-familia .f-nao-imprimir { display: none !important; } #modo-familia .f-regra, #modo-familia .f-lista { break-inside: avoid; } }
 </style>
 </head>
 <body>
-<div class="site">
+
+<!-- ================= VERSÃO COMPLETA ================= -->
+<div class="site" id="modo-completo">
 <p style="text-align: right; margin: 2px 0;"><button class="botao-pequeno" id="botao-modo" onclick="alternarModo()" title="Modo noturno / diurno">🌙</button></p>
 <header class="cabecalho">
 <h1>SimulaBank</h1>
 <p class="subtitulo">Simulador de golpes de Pix</p>
 <p class="aviso-ficticio">Banco fictício, criado apenas para este simulador educativo.</p>
+<p><button class="botao-destaque" onclick="abrirFamilia()">👵 Versão simples, para a família</button></p>
 <p>Teste seus reflexos em 3 rodadas, com 9 situações baseadas em golpes reais, e aprenda a se proteger.</p>
 </header>
 
@@ -102,7 +145,60 @@ body.noturno .quadro-final { background: #1B1F24; border-color: #79C0FF; }
 </ol>
 </div>
 
-<footer class="rodape">Simulador educativo desenvolvido por Ana Caroline Mendes © 2026 — Prevenção a Fraudes & PLD/CFT.</footer>
+<footer class="rodape">Simulador educativo desenvolvido por Ana Caroline Mendes © 2026 — Prevenção a Fraudes &amp; PLD/CFT.</footer>
+</div>
+
+<!-- ================= VERSÃO PARA A FAMÍLIA ================= -->
+<div class="site" id="modo-familia" hidden>
+<header class="f-topo">
+<h1>SimulaBank</h1>
+<p class="f-sub">Aprenda a se proteger de golpes</p>
+<p class="f-aviso">Banco fictício, criado apenas para este simulador educativo.</p>
+</header>
+
+<section class="f-tela visivel" id="f-inicio">
+<p>Você vai ver <strong>6 situações</strong> que acontecem de verdade. Em cada uma, escolha o que você faria. Não é prova: aqui é só para treinar.</p>
+<p>Leva uns 5 minutos. Pode ir no seu ritmo.</p>
+<button class="f-principal" onclick="fComecar()">Começar</button>
+<button class="f-contorno" onclick="abrirCompleto()">Voltar ao SimulaBank completo</button>
+</section>
+
+<section class="f-tela" id="f-cenario" aria-live="polite">
+<p class="f-passo" id="f-passo"></p>
+<h2 id="f-titulo"></h2>
+<div class="f-situacao" id="f-texto"></div>
+<p class="f-pergunta">O que você faz?</p>
+<div id="f-opcoes"></div>
+<div class="f-resultado" id="f-resultado">
+<p class="f-veredito" id="f-veredito"></p>
+<p id="f-porque"></p>
+<div class="f-regra"><small>Regra de ouro</small><span id="f-regra"></span></div>
+<button class="f-principal" id="f-botao-proxima" onclick="fProxima()">Próxima situação</button>
+</div>
+</section>
+
+<section class="f-tela" id="f-final">
+<h2 id="f-placar"></h2>
+<p id="f-frase"></p>
+<h2>As 6 regras de ouro</h2>
+<ol class="f-lista" id="f-lista"></ol>
+<div class="f-ajuda">
+<strong>E se você já caiu no golpe?</strong>
+<ol>
+<li>Ligue para o seu banco <strong>agora</strong>, pelo número que está atrás do cartão, e peça a devolução do Pix (o chamado MED). Quanto antes, maior a chance de recuperar.</li>
+<li>Registre um boletim de ocorrência. Em São Paulo, pode ser online na <a href="https://delegaciadigital.policia-civil.sp.gov.br/" target="_blank">Delegacia Digital</a>. Em outro estado, procure a delegacia online do seu estado.</li>
+<li>Guarde comprovantes, prints e o número do protocolo.</li>
+<li>Nunca pague para “liberar” reembolso. Isso é um segundo golpe.</li>
+</ol>
+</div>
+<div class="f-nao-imprimir">
+<button class="f-principal" onclick="window.print()">Imprimir as regras</button>
+<button class="f-contorno" onclick="fRecomecar()">Treinar de novo</button>
+<button class="f-contorno" onclick="abrirCompleto()">Voltar ao SimulaBank completo</button>
+</div>
+</section>
+
+<footer class="rodape">Simulador educativo desenvolvido por Ana Caroline Mendes © 2026 — Prevenção a Fraudes &amp; PLD/CFT.</footer>
 </div>
 
 <script>
@@ -338,7 +434,173 @@ function alternarModo() {
   botao.textContent = document.body.classList.contains('noturno') ? '☀️' : '🌙';
 }
 
+/* ===== Alternar entre as duas versões ===== */
+function abrirFamilia() {
+  document.body.classList.remove('noturno');
+  document.getElementById('botao-modo').textContent = '🌙';
+  document.getElementById('modo-completo').hidden = true;
+  document.getElementById('modo-familia').hidden = false;
+  fRecomecar();
+  try { history.replaceState(null, '', '#familia'); } catch (e) { location.hash = 'familia'; }
+}
+
+function abrirCompleto() {
+  document.getElementById('modo-familia').hidden = true;
+  document.getElementById('modo-completo').hidden = false;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ===== Versão para a família ===== */
+const CEN_F = [
+  {
+    titulo: "Mensagem de um número novo",
+    texto: "Chega uma mensagem no WhatsApp: “Oi, mãe! Mudei de número, esse é o novo. Pode salvar? Preciso fazer um pagamento urgente e meu app do banco travou. Você paga pra mim? Depois eu devolvo.”",
+    opcoes: [
+      { t: "Faço o Pix, é meu filho e ele está com pressa", ok: false },
+      { t: "Ligo para o número antigo dele antes de pagar", ok: true }
+    ],
+    porque: "Golpistas copiam a foto e o nome de uma pessoa e se passam por ela. A pressa serve para você não pensar.",
+    regra: "Pediu dinheiro por mensagem, com pressa? Primeiro ligue para a pessoa no número que você já conhece."
+  },
+  {
+    titulo: "O motoboy do banco",
+    texto: "Alguém liga dizendo ser do banco: “Seu cartão foi clonado. Vamos mandar um motoboy aí para buscar o cartão e entregar um novo. Só precisamos que o senhor informe a senha.”",
+    opcoes: [
+      { t: "Desligo e procuro o banco pelo número que está atrás do cartão", ok: true },
+      { t: "Entrego o cartão ao motoboy, é para a minha segurança", ok: false }
+    ],
+    porque: "O golpista fica com o cartão e com a senha, e consegue usar tudo antes de você perceber.",
+    regra: "O banco nunca busca cartão em casa e nunca pede a senha, nem por telefone nem pessoalmente."
+  },
+  {
+    titulo: "A ligação do INSS",
+    texto: "Uma pessoa liga e diz: “Aqui é do INSS. Sua aposentadoria será suspensa por um problema no cadastro. Para resolver hoje, o senhor precisa pagar uma taxa de regularização por Pix.”",
+    opcoes: [
+      { t: "Pago a taxa para não perder o benefício", ok: false },
+      { t: "Não pago e confirmo pelo telefone 135 ou no aplicativo Meu INSS", ok: true }
+    ],
+    porque: "O medo de perder o benefício é a arma do golpista. O dinheiro do Pix vai direto para a conta dele.",
+    regra: "O INSS não cobra taxa para manter o benefício e não pede Pix por telefone."
+  },
+  {
+    titulo: "O empréstimo “liberado”",
+    texto: "Você recebe uma mensagem: “Parabéns! Você tem R$ 15.000 de empréstimo pré-aprovado, com juros baixos. Para liberar o dinheiro, é só pagar R$ 300 de taxa antes.”",
+    opcoes: [
+      { t: "Não pago e procuro meu banco para saber se o empréstimo existe", ok: true },
+      { t: "Pago os R$ 300, porque o valor liberado é bem maior", ok: false }
+    ],
+    porque: "Depois que você paga a taxa, o golpista some. O empréstimo nunca existiu.",
+    regra: "Se pedem dinheiro antes de liberar dinheiro, é golpe."
+  },
+  {
+    titulo: "O neto em apuros",
+    texto: "O telefone toca e uma voz chorando diz: “Vó, sou eu! Estou com problema, bati o carro e estou na delegacia. Não conta para ninguém. Preciso que a senhora faça um Pix agora.”",
+    opcoes: [
+      { t: "Faço o Pix logo, ele está precisando de mim", ok: false },
+      { t: "Desligo e ligo para o meu neto ou para outro familiar", ok: true }
+    ],
+    porque: "A voz chorando e o pedido de segredo servem para você não confirmar com ninguém da família.",
+    regra: "Pediram segredo e pressa? Desconfie. Antes de ajudar, confirme com outro familiar."
+  },
+  {
+    titulo: "O código que chegou por SMS",
+    texto: "Você recebe uma ligação: “Enviei um código por engano no seu celular. Pode me passar, por favor?” Logo depois, chega um SMS com um código de 6 números.",
+    opcoes: [
+      { t: "Passo o código, foi só um engano", ok: false },
+      { t: "Não passo o código e ignoro a mensagem", ok: true }
+    ],
+    porque: "Esse código é a chave da sua conta. Com ele, o golpista entra no seu aplicativo ou no seu WhatsApp.",
+    regra: "O código que chega no seu celular é só seu. Quem pede esse número quer entrar na sua conta."
+  }
+];
+
+let fAtual = 0;
+let fAcertos = 0;
+
+function fMostrar(id) {
+  document.querySelectorAll('#modo-familia .f-tela').forEach(function(t) { t.classList.remove('visivel'); });
+  document.getElementById(id).classList.add('visivel');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function fComecar() {
+  fAtual = 0;
+  fAcertos = 0;
+  fMostrar('f-cenario');
+  fDesenhar();
+}
+
+function fDesenhar() {
+  const c = CEN_F[fAtual];
+  document.getElementById('f-passo').textContent = 'Situação ' + (fAtual + 1) + ' de ' + CEN_F.length;
+  document.getElementById('f-titulo').textContent = c.titulo;
+  document.getElementById('f-texto').textContent = c.texto;
+  document.getElementById('f-resultado').classList.remove('visivel');
+  const box = document.getElementById('f-opcoes');
+  box.innerHTML = '';
+  c.opcoes.forEach(function(op) {
+    const b = document.createElement('button');
+    b.className = 'f-opcao';
+    b.textContent = op.t;
+    b.setAttribute('data-ok', op.ok ? 'sim' : 'nao');
+    b.addEventListener('click', function() { fResponder(op, b); });
+    box.appendChild(b);
+  });
+  document.getElementById('f-botao-proxima').textContent = (fAtual === CEN_F.length - 1) ? 'Ver as regras de ouro' : 'Próxima situação';
+}
+
+function fResponder(op, botao) {
+  const c = CEN_F[fAtual];
+  document.querySelectorAll('#f-opcoes button').forEach(function(b) {
+    b.disabled = true;
+    if (b.getAttribute('data-ok') === 'sim') { b.classList.add('certo'); }
+  });
+  if (!op.ok) { botao.classList.add('errado'); }
+  if (op.ok) { fAcertos++; }
+  const v = document.getElementById('f-veredito');
+  v.textContent = op.ok ? '✅ Muito bem, essa é a escolha segura!' : '⚠️ Cuidado: essa escolha é arriscada.';
+  v.className = 'f-veredito ' + (op.ok ? 'certo' : 'errado');
+  document.getElementById('f-porque').textContent = c.porque;
+  document.getElementById('f-regra').textContent = c.regra;
+  const r = document.getElementById('f-resultado');
+  r.classList.add('visivel');
+  r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function fProxima() {
+  if (fAtual < CEN_F.length - 1) {
+    fAtual++;
+    fDesenhar();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    fFinal();
+  }
+}
+
+function fFinal() {
+  document.getElementById('f-placar').textContent = 'Você acertou ' + fAcertos + ' de ' + CEN_F.length;
+  let f = '';
+  if (fAcertos >= 5) { f = 'Parabéns! Você reconheceu quase todos os golpes. Compartilhe com quem você gosta.'; }
+  else if (fAcertos >= 3) { f = 'Muito bem! Leia as regras abaixo e treine de novo, se quiser.'; }
+  else { f = 'Sem problema, o importante é aprender. Leia as regras abaixo com calma.'; }
+  document.getElementById('f-frase').textContent = f;
+  const lista = document.getElementById('f-lista');
+  lista.innerHTML = '';
+  CEN_F.forEach(function(c) {
+    const li = document.createElement('li');
+    li.textContent = c.regra;
+    lista.appendChild(li);
+  });
+  fMostrar('f-final');
+}
+
+function fRecomecar() {
+  fMostrar('f-inicio');
+}
+
 renderizarRodada();
+if (location.hash === '#familia') { abrirFamilia(); }
 </script>
 </body>
 </html>
