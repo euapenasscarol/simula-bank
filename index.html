@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#eaf4fc">
 <title>SimulaBank — Simulador educativo de golpes de Pix</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap">
 <style>
 :root{
   --bg:#f2f7fb;--surface:#fff;--surface-2:#eaf4fc;--ink:#18344e;--muted:#61788e;
@@ -281,7 +282,7 @@ img{max-width:100%}
       </ol>
       <div class="resource-grid">
         <article class="resource-card"><h3>Banco Central — Segurança no Pix</h3><p>Informações oficiais sobre segurança, contestação e MED.</p><a href="https://www.bcb.gov.br/estabilidadefinanceira/pix-seguranca" target="_blank" rel="noopener">Consultar o Banco Central ↗</a></article>
-        <article class="resource-card"><h3>Delegacia Digital de São Paulo</h3><p>Portal oficial da Polícia Civil de São Paulo para comunicar ocorrências, incluindo fraude e estelionato. <strong>Não é de São Paulo?</strong> Procure a delegacia online do seu estado ou vá à delegacia da sua cidade.</p><a href="https://www.delegaciaeletronica.policiacivil.sp.gov.br/ssp-de-cidadao/pages/comunicar-ocorrencia" target="_blank" rel="noopener">Acessar a Delegacia Digital ↗</a></article>
+        <article class="resource-card"><h3>Delegacia Digital de São Paulo</h3><p>Portal oficial da Polícia Civil de São Paulo para comunicar ocorrências, incluindo fraude e estelionato.</p><p style="background:var(--surface-2);color:var(--ink);padding:12px;border-radius:12px"><strong>Não é de São Paulo?</strong> Procure a delegacia online do seu estado ou vá à delegacia da sua cidade.</p><a href="https://www.delegaciaeletronica.policiacivil.sp.gov.br/ssp-de-cidadao/pages/comunicar-ocorrencia" target="_blank" rel="noopener">Acessar a Delegacia Digital ↗</a></article>
       </div>
       <p class="disclaimer">O MED é um mecanismo para casos de fraude, golpe ou crime relacionados ao Pix. A análise é feita pelas instituições envolvidas e não há garantia de recuperação dos valores.</p>
       <div class="actions"><button class="primary" type="button" onclick="showHome()">Voltar ao início</button></div>
@@ -555,34 +556,59 @@ function caixaCertificado(viewId,ganhou,total){
  const resultado=document.querySelector("#"+viewId+" .result-card");
  resultado.after(box);
 }
-function baixarCertificado(nome,total){
- const c=document.createElement("canvas");c.width=1200;c.height=850;
+async function baixarCertificado(nome,total){
+ try{await document.fonts.load("76px 'Dancing Script'");}catch(e){}
+ const c=document.createElement("canvas");c.width=1536;c.height=1024;
  const x=c.getContext("2d");
- const caixa=(px,py,w,h,r,cor)=>{x.fillStyle=cor;x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.fill();};
+ const AZUL="#0b2349",OURO="#dca437",AZ2="#1f7fd0";
+ const forma=(d,cor)=>{x.fillStyle=cor;x.fill(new Path2D(d));};
+ const traco=(d,cor,l)=>{x.strokeStyle=cor;x.lineWidth=l;x.lineCap="round";x.lineJoin="round";x.stroke(new Path2D(d));};
  const bola=(px,py,r,cor)=>{x.fillStyle=cor;x.beginPath();x.arc(px,py,r,0,7);x.fill();};
- x.fillStyle="#bfe0f7";x.fillRect(0,0,1200,850);
- caixa(35,35,1130,780,44,"#ffffff");
- const cores=["#f4b942","#3a9be8","#ef7d8b","#59b98a"];
- [[95,100],[150,70],[210,125],[90,190],[160,230],[1105,100],[1045,70],[990,130],[1110,195],[1040,235],[105,640],[150,705],[1095,640],[1050,705]].forEach((p,i)=>{
-  if(i%2){bola(p[0],p[1],10,cores[i%4]);}
-  else{x.save();x.translate(p[0],p[1]);x.rotate(i);x.fillStyle=cores[(i+1)%4];x.fillRect(-13,-5,26,10);x.restore();}
- });
- x.fillStyle="#3a9be8";
- [[-1,"#3a9be8"],[1,"#1769ad"]].forEach(f=>{x.fillStyle=f[1];x.beginPath();x.moveTo(600,130);x.lineTo(600+f[0]*70,215);x.lineTo(600+f[0]*38,205);x.lineTo(600+f[0]*18,235);x.closePath();x.fill();});
- bola(600,130,66,"#f4b942");bola(600,130,50,"#ffe09a");
- x.textAlign="center";x.textBaseline="alphabetic";
- const escreve=(t,y,tam,cor,peso)=>{x.fillStyle=cor;x.font=(peso||"400")+" "+tam+"px 'Trebuchet MS', Arial, sans-serif";x.fillText(t,600,y,980);};
- escreve("★",150,62,"#8a5a00");
- escreve("Parabéns!",305,66,"#1769ad","bold");
- escreve("Certificado simbólico do SimulaBank",355,30,"#103657","bold");
- caixa(190,390,820,110,55,"#eaf4fc");
- escreve(nome,464,54,"#103657","bold");
- escreve("acertou todas as "+total+" situações sobre golpes de Pix",555,32,"#18344e");
- escreve("e agora pode ajudar a família e os amigos a se protegerem! 💙",600,28,"#18344e");
- escreve("Desconfie, confira e proteja-se.",655,30,"#1769ad","bold");
- caixa(250,685,700,48,24,"#fff1cc");
- escreve("Certificado simbólico, sem validade oficial",718,24,"#6b4a00","bold");
- escreve(new Date().toLocaleDateString("pt-BR")+"  ·  © 2026 · Criado por Ana Caroline Mendes - Prevenção a Fraudes",782,20,"#61788e");
+ const texto=(t,px,py,tam,cor,peso,alinha,max,fonte)=>{x.fillStyle=cor;x.textAlign=alinha||"center";x.font=(peso||"400")+" "+tam+"px "+(fonte||"'Segoe UI', Arial, sans-serif");x.fillText(t,px,py,max||1100);};
+ const fundo=x.createLinearGradient(0,0,1536,1024);
+ fundo.addColorStop(0,"#eef6fd");fundo.addColorStop(.5,"#ffffff");fundo.addColorStop(1,"#e8f2fc");
+ x.fillStyle=fundo;x.fillRect(0,0,1536,1024);
+ forma("M0 0H520C360 20 250 60 170 150C90 240 40 330 0 420Z","#cfe5f8");
+ forma("M0 0H450C300 20 200 60 120 150C60 220 25 290 0 350Z",AZ2);
+ forma("M0 0H380C250 15 160 55 90 135C45 185 18 235 0 280Z",AZUL);
+ traco("M455 0C300 20 200 60 122 150C62 220 27 290 2 352",OURO,9);
+ forma("M1536 620C1470 760 1330 900 1080 1024H1536Z","#cfe5f8");
+ forma("M1536 690C1470 820 1360 930 1160 1024H1536Z",AZ2);
+ forma("M1536 770C1480 880 1400 960 1270 1024H1536Z",AZUL);
+ traco("M1534 688C1468 818 1358 928 1158 1022",OURO,9);
+ traco("M50 20H1486Q1488 48 1516 50V974Q1488 976 1486 1004H50Q48 976 20 974V50Q48 48 50 20Z",OURO,3);
+ x.globalAlpha=.07;forma("M1400 230L1560 290V420C1560 540 1490 610 1400 650C1310 610 1240 540 1240 420V290Z",AZ2);x.globalAlpha=1;
+ traco("M1320 420L1385 485L1500 360","#ffffff",30);
+ forma("M215 118L250 138L222 156L247 172V192L213 210L186 194L220 174L186 154V136Z",AZ2);
+ forma("M213 210L186 194L220 174L247 172V192Z","#0f5596");
+ texto("SimulaBank",275,184,50,AZUL,"700","left",300);
+ traco("M1090 78V148M1354 78V148",AZUL,2);
+ texto("Aprender também",1120,107,25,AZUL,"400","left");texto("é se proteger.",1120,137,25,AZUL,"400","left");
+ const escudo=(cx,cy,k,cheio)=>{x.save();x.translate(cx,cy);x.scale(k,k);const d="M0-50L42-34V0C42 28 22 44 0 54C-22 44-42 28-42 0V-34Z";if(cheio){forma(d,AZUL);traco("M-20 0L-5 16L23-15","#fff",10);}else{traco(d,AZUL,7);traco("M-18 0L-4 14L20-14",AZUL,7);}x.restore();};
+ escudo(1425,112,.72,false);
+ forma("M715 190L662 250L698 248L715 278L760 215Z","#173f73");
+ forma("M821 190L874 250L838 248L821 278L776 215Z","#173f73");
+ for(let i=0;i<22;i++){const a=i*Math.PI/11;bola(768+86*Math.cos(a),128+86*Math.sin(a),15,OURO);}
+ bola(768,128,88,OURO);bola(768,128,74,"#f6d27a");escudo(768,126,1.05,true);
+ traco("M610 82L635 97M590 128H622M610 175L635 160M926 82L901 97M946 128H914M926 175L901 160",OURO,8);
+ traco("M378 292L405 312M358 350H400M1158 292L1131 312M1178 350H1136",OURO,11);
+ texto("Parabéns!",768,385,128,AZUL,"800","center",660);
+ texto("Você acertou todas as situações do",768,450,44,AZUL);
+ texto("simulador de golpes de Pix!",768,503,44,AZUL,"700");
+ traco("M308 549H735M800 549H1228",OURO,2);texto("★",768,562,38,OURO);
+ texto(nome,768,635,60,AZUL,"700","center",900);
+ traco("M298 648H1238",AZUL,2);
+ texto("Seu conhecimento faz a diferença na sua segurança digital.",768,700,32,AZUL);
+ forma("M457 729H1079A35 35 0 0 1 1079 799H457A35 35 0 0 1 457 729Z","#d6e9fb");
+ escudo(538,764,.46,false);
+ texto("Desconfie, confira e proteja-se!",801,774,30,AZUL,"700","center",460);
+ traco("M278 890H650M838 892H1228",AZUL,2);
+ texto(new Date().toLocaleDateString("pt-BR"),464,878,29,AZUL,"700");
+ texto("Data da Conclusão",464,922,23,AZUL);
+ texto("Simula Bank",1030,875,62,AZUL,"400","center",380,"'Dancing Script', cursive");
+ texto("Equipe SimulaBank",1033,923,23,AZUL);
+ traco("M395 978H495M1041 978H1141",OURO,2);
+ texto("Certificado simbólico, sem validade oficial.",768,986,22,AZUL,"italic 400");
  const a=document.createElement("a");
  a.download="certificado-simulabank.png";a.href=c.toDataURL("image/png");
  document.body.appendChild(a);a.click();a.remove();
