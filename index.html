@@ -336,99 +336,99 @@ const fullScenarios = [
 
 const familyScenarios = [
  {
-  "title": "Mensagem de número novo",
-  "text": "Chega uma mensagem: “Sou seu filho. Mudei de número. Me manda um Pix agora?”",
+  "title": "Mensagem de um número novo",
+  "text": "Você está em casa e o celular apita. É uma mensagem de um número que você não conhece, com a foto do seu filho. Está escrito: “Oi, meu celular quebrou e este é meu número novo. Tenho uma conta para pagar hoje. Pode me mandar R$ 500 por Pix? Amanhã eu devolvo.”",
   "choices": [
    {
-    "t": "Mando o Pix.",
+    "t": "Mando o dinheiro, porque a foto é do meu filho.",
     "ok": false
    },
    {
-    "t": "Ligo para o número antigo dele.",
+    "t": "Antes de tudo, ligo para o número antigo do meu filho.",
     "ok": true
    }
   ],
-  "why": "Pode ser outra pessoa usando a foto do seu filho ou filha.",
+  "why": "Qualquer pessoa pode copiar uma foto e fingir ser seu filho. Ligando para o número que você já conhece, você descobre a verdade.",
   "rule": "Antes de mandar dinheiro, ligue para a pessoa."
  },
  {
-  "title": "Motoboy do banco",
-  "text": "Ligam e dizem: “Seu cartão tem um problema. Um motoboy vai buscar.”",
+  "title": "O motoboy do banco",
+  "text": "O telefone de casa toca. Uma moça muito educada diz que trabalha no seu banco e que alguém fez uma compra com o seu cartão. Ela diz: “Para sua segurança, um motoboy vai até sua casa buscar o cartão. Deixe a senha anotada.”",
   "choices": [
    {
-    "t": "Entrego o cartão.",
+    "t": "Entrego o cartão e a senha ao motoboy.",
     "ok": false
    },
    {
-    "t": "Não entrego. Desligo o telefone.",
+    "t": "Desligo, não entrego nada e procuro meu banco.",
     "ok": true
    }
   ],
-  "why": "O banco não manda ninguém buscar cartão. É golpe.",
-  "rule": "Não entregue seu cartão a ninguém."
+  "why": "O banco não manda ninguém buscar cartão em casa. Com o cartão e a senha, o golpista pode tirar o seu dinheiro.",
+  "rule": "Não entregue seu cartão nem sua senha a ninguém."
  },
  {
-  "title": "Ligação do INSS",
-  "text": "Ligam e dizem: “Sou do INSS. Fale o número que chegou no seu celular.”",
+  "title": "A ligação do INSS",
+  "text": "Um homem liga e sabe o seu nome. Ele diz que é do INSS e que sua aposentadoria pode ser cortada ainda hoje. Para evitar, ele pede que você fale os números que acabaram de chegar no seu celular.",
   "choices": [
    {
-    "t": "Falo o número.",
+    "t": "Falo os números para não perder a aposentadoria.",
     "ok": false
    },
    {
-    "t": "Não falo. Desligo o telefone.",
+    "t": "Não falo os números. Desligo e peço ajuda à minha família.",
     "ok": true
    }
   ],
-  "why": "Quem tem esse número pode entrar nas suas contas.",
+  "why": "Ele assusta você para que faça tudo com pressa. Com esses números, ele pode entrar nas suas contas.",
   "rule": "Não diga a ninguém os números que chegam no celular."
  },
  {
-  "title": "Empréstimo",
-  "text": "Dizem: “Seu empréstimo saiu! Pague uma taxa por Pix para receber.”",
+  "title": "O empréstimo com taxa",
+  "text": "Você precisa de um dinheiro e recebe uma mensagem: “Seu empréstimo de R$ 5.000 foi aprovado! Para o dinheiro cair na sua conta, pague antes uma taxa de R$ 200 por Pix.”",
   "choices": [
    {
-    "t": "Pago a taxa.",
+    "t": "Pago os R$ 200 para receber o empréstimo.",
     "ok": false
    },
    {
-    "t": "Não pago.",
+    "t": "Não pago nada e peço a alguém de confiança para conferir.",
     "ok": true
    }
   ],
-  "why": "Quem cobra antes de emprestar está aplicando um golpe.",
+  "why": "Quem cobra um valor antes de emprestar está aplicando um golpe. Depois que você paga, o empréstimo não chega.",
   "rule": "Não pague nada para receber empréstimo."
  },
  {
-  "title": "Neto pedindo ajuda",
-  "text": "Ligam chorando: “Sou seu neto! Preciso de dinheiro agora. Não conte a ninguém.”",
+  "title": "O neto pedindo ajuda",
+  "text": "É tarde da noite e o telefone toca. Uma voz chorando diz: “Sou eu, seu neto! Bati o carro e preciso de dinheiro agora. Por favor, não conte para ninguém.”",
   "choices": [
    {
-    "t": "Mando o dinheiro.",
+    "t": "Mando o dinheiro na hora para ajudar meu neto.",
     "ok": false
    },
    {
-    "t": "Desligo e ligo para a família.",
+    "t": "Desligo, respiro fundo e ligo para meu neto ou para os pais dele.",
     "ok": true
    }
   ],
-  "why": "Golpistas fingem ser da família e colocam pressa e medo.",
+  "why": "O golpista usa o susto e pede segredo para você não conferir. Uma ligação para a família esclarece tudo.",
   "rule": "Ligue para alguém da família antes de ajudar."
  },
  {
-  "title": "Número por mensagem",
-  "text": "Alguém diz que é do banco e pede o número que chegou por mensagem no seu celular.",
+  "title": "O prêmio e o código",
+  "text": "Alguém liga dizendo que você ganhou um prêmio do seu banco. Para receber, a pessoa pede que você leia em voz alta os números que chegaram por mensagem no seu celular.",
   "choices": [
    {
-    "t": "Falo o número.",
+    "t": "Leio os números para receber meu prêmio.",
     "ok": false
    },
    {
-    "t": "Não falo. Desligo o telefone.",
+    "t": "Não leio os números. Desligo o telefone.",
     "ok": true
    }
   ],
-  "why": "Esse número é como uma chave. Ele é só seu.",
+  "why": "Esses números funcionam como a chave da sua conta. O prêmio é só uma desculpa para conseguir essa chave.",
   "rule": "O número que chega no celular é segredo."
  }
 ];
@@ -542,6 +542,44 @@ document.querySelectorAll('.navlinks a, .hero a[href="#modos"]').forEach(link=>{
  });
 });
 document.querySelector("main").addEventListener("click",ev=>{if(ev.target.closest("button"))limparDestaque();});
+
+/* Certificado simbólico para quem acerta tudo */
+function caixaCertificado(viewId,ganhou,total){
+ const antiga=document.querySelector("#"+viewId+" .certificado");
+ if(antiga)antiga.remove();
+ if(!ganhou)return;
+ const box=document.createElement("div");
+ box.className="certificado result-card no-print";
+ box.innerHTML='<h3>🏆 Você acertou tudo!</h3><p class="muted">Escreva seu nome e baixe seu certificado.</p><div class="name-entry"><input maxlength="40" placeholder="Seu nome" aria-label="Seu nome para o certificado"><button type="button" class="primary">Baixar certificado</button></div>';
+ box.querySelector("button").addEventListener("click",()=>baixarCertificado(box.querySelector("input").value.trim()||"Participante",total));
+ const resultado=document.querySelector("#"+viewId+" .result-card");
+ resultado.after(box);
+}
+function baixarCertificado(nome,total){
+ const c=document.createElement("canvas");c.width=1200;c.height=850;
+ const x=c.getContext("2d");
+ x.fillStyle="#eaf4fc";x.fillRect(0,0,1200,850);
+ x.fillStyle="#fff";x.fillRect(40,40,1120,770);
+ x.strokeStyle="#1769ad";x.lineWidth=8;x.strokeRect(65,65,1070,720);
+ x.textAlign="center";
+ const escreve=(t,y,tam,cor,peso)=>{x.fillStyle=cor;x.font=(peso||"400")+" "+tam+"px Arial, sans-serif";x.fillText(t,600,y,1000);};
+ escreve("SimulaBank",160,34,"#1769ad","bold");
+ escreve("Certificado de Participação",260,58,"#103657","bold");
+ escreve("Certificamos, de forma simbólica, que",345,28,"#61788e");
+ escreve(nome,440,56,"#103657","bold");
+ escreve("acertou todas as "+total+" situações do simulador de golpes de Pix.",525,30,"#18344e");
+ escreve("Desconfie, confira e proteja-se.",590,28,"#1769ad","bold");
+ escreve(new Date().toLocaleDateString("pt-BR"),665,26,"#61788e");
+ escreve("Certificado simbólico, sem validade oficial.",710,22,"#61788e");
+ escreve("© 2026 · Criado por Ana Caroline Mendes - Prevenção a Fraudes",750,20,"#61788e");
+ const a=document.createElement("a");
+ a.download="certificado-simulabank.png";a.href=c.toDataURL("image/png");
+ document.body.appendChild(a);a.click();a.remove();
+}
+const fimCompleto=finishFull;
+finishFull=function(){fimCompleto();caixaCertificado("finalView",answers.length===9&&answers.every(Boolean),9);};
+const fimFamilia=finishFamily;
+finishFamily=function(){fimFamilia();caixaCertificado("familyFinalView",answers.length===6&&answers.every(Boolean),6);};
 </script>
 </body>
 </html>
