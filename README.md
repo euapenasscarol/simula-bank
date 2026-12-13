@@ -1,65 +1,53 @@
-# SimulaBank: Simulador de Golpes de Pix
+SimulaBank: Simulador de Golpes de Pix
 
-Você saberia reconhecer um golpe na hora da pressa? Este simulador educativo ajuda a identificar fraudes comuns e a saber como agir.
+Aprenda a reconhecer golpes e a proteger seu dinheiro na prática!
 
-## Cenários
+O SimulaBank é um simulador educativo com situações inspiradas em golpes do dia a dia. Você escolhe como agiria, descobre o que é mais seguro e aprende a identificar os sinais de alerta.
 
-São 9 situações baseadas em golpes reais, divididas em 3 rodadas.
+O banco é fictício: nenhum dinheiro é movimentado e nenhum dado bancário real é solicitado.
 
-**Rodada 1**
-- **A ligação do banco:** um falso atendente pede um Pix de teste e a confirmação dos seus dados.
-- **Pagamento na loja:** um QR Code adulterado mostra outro valor e um nome desconhecido.
-- **Sua encomenda:** um SMS falso cobra uma taxa via Pix para liberar a entrega.
+Acesse: https://euapenasscarol.github.io/simula-bank/
 
-**Rodada 2**
-- **A fatura por e-mail:** um boleto falso tem valor familiar, mas beneficiário desconhecido.
-- **Mensagem de um número novo:** alguém se passa por seu filho e pede um Pix urgente.
-- **O anúncio de empréstimo:** a liberação do dinheiro depende de uma taxa antecipada.
+Versão completa
 
-**Rodada 3**
-- **A proposta no Instagram:** um suposto especialista promete dobrar seu dinheiro em 7 dias.
-- **A conta invadida:** uma central falsa pede a instalação de um aplicativo de acesso remoto.
-- **A venda online:** um comprador envia um comprovante, mas o dinheiro não entrou.
+São 9 situações divididas em 3 rodadas, com explicação e regra de ouro após cada resposta.
 
-## O que você aprendeu
+Rodada 1
 
-- Desconfie de pressa, promessas simples e pedidos de dados.
-- Confira nome, valor e instituição antes de pagar.
-- Confirme pedidos e cobranças somente por canais oficiais ou já conhecidos.
-- Não instale aplicativos a pedido de quem liga para você.
-- Entregue o produto vendido só depois que o dinheiro aparecer na conta.
+A ligação do banco: um falso atendente pede um Pix de teste e a confirmação dos seus dados.
+Pagamento na loja: um QR Code mostra outro valor e um recebedor desconhecido.
+Sua encomenda: um SMS cobra uma taxa via Pix para liberar a entrega.
 
-## Caiu em um golpe com Pix?
+Rodada 2
 
-Conteste imediatamente na área Pix do app do banco e peça o MED (Mecanismo Especial de Devolução). O prazo é de até 80 dias, mas agir rápido aumenta a chance de recuperar o dinheiro.
+A fatura por e-mail: um boleto chega com beneficiário que não corresponde à empresa.
+Mensagem de um número novo: alguém se passa por seu filho e pede um Pix urgente.
+O anúncio de empréstimo: a liberação do dinheiro depende de uma taxa antecipada.
 
-## Como funciona
+Rodada 3
 
-- Escolha o que faria em cada cenário e receba uma explicação na hora.
-- Ao final das rodadas 1 e 2, você decide se quer continuar.
-- No final, veja seu placar e refaça o teste se quiser.
-- Funciona no computador e no celular, com modo claro e escuro.
+A proposta no Instagram: um perfil promete dobrar o seu dinheiro em 7 dias.
+A conta invadida: um falso suporte pede para instalar um aplicativo de acesso remoto.
+A venda online: o comprovante chega, mas o dinheiro não entra na conta.
+Versão simples, para a família
 
-## Versão para a família
+Pensada para idosos: 6 perguntas curtas, uma por tela, com letras e botões grandes.
 
-Além do simulador completo, o SimulaBank tem uma **versão simples, pensada para pessoas idosas** e para quem usa pouco o celular. Ela fica no mesmo site, no botão "Versão simples, para a família", na página principal.
+Mensagem de número novo, motoboy do banco, ligação do INSS, empréstimo, neto pedindo ajuda e pedido do número que chegou no celular.
 
-Link direto: `https://SEU-ENDEREÇO/#familia`
+Ao final, a pessoa vê o resultado e as 6 regras de ouro, que podem ser impressas.
 
-**O que muda nessa versão**
-- 6 situações baseadas em golpes comuns contra idosos: falso parente pedindo Pix, motoboy do banco, falso INSS, empréstimo "liberado", neto em apuros e código por SMS.
-- Uma situação por tela, com letra grande e botões grandes.
-- Apenas duas opções por situação, com texto completo.
-- Depois de cada resposta, uma explicação curta e uma **regra de ouro** em destaque.
-- Tela final com as 6 regras juntas e botão para **imprimir**, para deixar ao lado do telefone.
-- Orientação simplificada para quem já caiu no golpe: ligar para o banco, registrar boletim de ocorrência e guardar os comprovantes.
+Funcionalidades
+Placar por rodada e resultado final
+Ranking com os 5 melhores resultados, salvo apenas no aparelho (exige responder as 9 situações)
+Orientações para quem já caiu em um golpe, incluindo o MED e o boletim de ocorrência
+Abas que destacam onde clicar
+Modo noturno
+Layout adaptado para celular
+Tecnologias
 
-A versão para a família usa sempre o modo claro, para facilitar a leitura. Ela foi pensada para ser usada sozinha ou junto com um familiar.
+HTML, CSS e JavaScript em um único arquivo (index.html), publicado no GitHub Pages.
 
-## Tecnologias
+Autora
 
-HTML, CSS, JavaScript e GitHub Pages. Desenvolvido com apoio de IA (Muse).
-
-## Autora
-
-Ana Caroline Mendes, Prevenção a Fraudes & PLD/CFT © 2026
+© 2026 · Criado por Ana Caroline Mendes - Prevenção a Fraudes
