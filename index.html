@@ -558,20 +558,31 @@ function caixaCertificado(viewId,ganhou,total){
 function baixarCertificado(nome,total){
  const c=document.createElement("canvas");c.width=1200;c.height=850;
  const x=c.getContext("2d");
- x.fillStyle="#eaf4fc";x.fillRect(0,0,1200,850);
- x.fillStyle="#fff";x.fillRect(40,40,1120,770);
- x.strokeStyle="#1769ad";x.lineWidth=8;x.strokeRect(65,65,1070,720);
- x.textAlign="center";
- const escreve=(t,y,tam,cor,peso)=>{x.fillStyle=cor;x.font=(peso||"400")+" "+tam+"px Arial, sans-serif";x.fillText(t,600,y,1000);};
- escreve("SimulaBank",160,34,"#1769ad","bold");
- escreve("Certificado de Participação",260,58,"#103657","bold");
- escreve("Certificamos, de forma simbólica, que",345,28,"#61788e");
- escreve(nome,440,56,"#103657","bold");
- escreve("acertou todas as "+total+" situações do simulador de golpes de Pix.",525,30,"#18344e");
- escreve("Desconfie, confira e proteja-se.",590,28,"#1769ad","bold");
- escreve(new Date().toLocaleDateString("pt-BR"),665,26,"#61788e");
- escreve("Certificado simbólico, sem validade oficial.",710,22,"#61788e");
- escreve("© 2026 · Criado por Ana Caroline Mendes - Prevenção a Fraudes",750,20,"#61788e");
+ const caixa=(px,py,w,h,r,cor)=>{x.fillStyle=cor;x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.fill();};
+ const bola=(px,py,r,cor)=>{x.fillStyle=cor;x.beginPath();x.arc(px,py,r,0,7);x.fill();};
+ x.fillStyle="#bfe0f7";x.fillRect(0,0,1200,850);
+ caixa(35,35,1130,780,44,"#ffffff");
+ const cores=["#f4b942","#3a9be8","#ef7d8b","#59b98a"];
+ [[95,100],[150,70],[210,125],[90,190],[160,230],[1105,100],[1045,70],[990,130],[1110,195],[1040,235],[105,640],[150,705],[1095,640],[1050,705]].forEach((p,i)=>{
+  if(i%2){bola(p[0],p[1],10,cores[i%4]);}
+  else{x.save();x.translate(p[0],p[1]);x.rotate(i);x.fillStyle=cores[(i+1)%4];x.fillRect(-13,-5,26,10);x.restore();}
+ });
+ x.fillStyle="#3a9be8";
+ [[-1,"#3a9be8"],[1,"#1769ad"]].forEach(f=>{x.fillStyle=f[1];x.beginPath();x.moveTo(600,130);x.lineTo(600+f[0]*70,215);x.lineTo(600+f[0]*38,205);x.lineTo(600+f[0]*18,235);x.closePath();x.fill();});
+ bola(600,130,66,"#f4b942");bola(600,130,50,"#ffe09a");
+ x.textAlign="center";x.textBaseline="alphabetic";
+ const escreve=(t,y,tam,cor,peso)=>{x.fillStyle=cor;x.font=(peso||"400")+" "+tam+"px 'Trebuchet MS', Arial, sans-serif";x.fillText(t,600,y,980);};
+ escreve("★",150,62,"#8a5a00");
+ escreve("Parabéns!",305,66,"#1769ad","bold");
+ escreve("Certificado simbólico do SimulaBank",355,30,"#103657","bold");
+ caixa(190,390,820,110,55,"#eaf4fc");
+ escreve(nome,464,54,"#103657","bold");
+ escreve("acertou todas as "+total+" situações sobre golpes de Pix",555,32,"#18344e");
+ escreve("e agora pode ajudar a família e os amigos a se protegerem! 💙",600,28,"#18344e");
+ escreve("Desconfie, confira e proteja-se.",655,30,"#1769ad","bold");
+ caixa(250,685,700,48,24,"#fff1cc");
+ escreve("Certificado simbólico, sem validade oficial",718,24,"#6b4a00","bold");
+ escreve(new Date().toLocaleDateString("pt-BR")+"  ·  © 2026 · Criado por Ana Caroline Mendes - Prevenção a Fraudes",782,20,"#61788e");
  const a=document.createElement("a");
  a.download="certificado-simulabank.png";a.href=c.toDataURL("image/png");
  document.body.appendChild(a);a.click();a.remove();
