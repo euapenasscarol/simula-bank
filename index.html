@@ -112,6 +112,30 @@ footer strong{color:var(--ink)}
 @media(max-width:800px){.hero{grid-template-columns:1fr}.card-stage{min-height:220px}.mode-grid{grid-template-columns:1fr 1fr}.navlinks{gap:13px}}
 @media(max-width:560px){.wrap{width:calc(100% - 26px)}.nav{padding:11px 0;flex-wrap:wrap}.brand{font-size:1.15rem}.navlinks{order:3;width:100%;justify-content:space-around}.navtools{margin-left:auto}.hero{padding:23px}.mode-grid,.resource-grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.card-stage{min-height:190px}.bank-card{padding:17px 19px}.family-rules{grid-template-columns:1fr}.actions button{width:100%}}
 @media print{header,.no-print,.actions,footer{display:none!important}body{background:white;color:#111}.panel,.result-card{box-shadow:none;border:1px solid #bbb}.family-rules li{break-inside:avoid}}
+
+/* Destaque das abas */
+.destaque{outline:4px solid #3a9be8;outline-offset:3px;box-shadow:0 0 0 10px rgba(58,155,232,.22)!important}
+#sobre,#modos,#orientacoes,.mode-card{scroll-margin-top:140px}
+/* Celular */
+img{max-width:100%}
+@media(max-width:560px){
+ .wrap{width:calc(100% - 24px)}
+ main{padding:16px 0 40px}
+ .nav{min-height:0;gap:8px;padding:9px 0}
+ .navlinks{gap:6px}
+ .navlinks a{flex:1;text-align:center;font-size:.82rem;padding:10px 4px;border:1px solid var(--line);border-radius:99px}
+ .hero{padding:20px;gap:8px}
+ h1{font-size:2.1rem;letter-spacing:-1px}
+ h2{font-size:1.45rem}
+ .hero .primary,.mode-card button,.actions button,.name-entry button{width:100%;min-height:48px;align-self:stretch}
+ .panel{padding:18px}
+ .name-entry input{width:100%;flex-basis:100%;font-size:16px}
+}
+/* Versão da família: leitura fácil */
+.family-mode .situation,.family-mode #questionPrompt{font-size:1.35rem}
+.family-mode .choice{font-size:1.25rem;font-weight:700;min-height:72px;align-items:center;border-width:3px}
+.family-mode .feedback{font-size:1.2rem}
+.family-mode .lead,.family-mode .family-note{font-size:1.15rem;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -130,10 +154,12 @@ footer strong{color:var(--ink)}
     <div class="hero" id="sobre">
       <div>
         <div class="kicker">Educação financeira · Prevenção a fraudes</div>
-        <h1>Simulador de golpes de Pix.</h1>
-        <p class="lead">Treine suas decisões em situações inspiradas em golpes reais, usando um banco fictício e sem realizar nenhuma transação.</p>
+        <h1>Simulador de golpes de Pix</h1>
+        <p class="lead">Aprenda a reconhecer golpes e a proteger seu dinheiro na prática!</p>
+        <p class="lead">Aqui, você encontra situações inspiradas em golpes do dia a dia e pode testar como agiria diante delas. Escolha uma resposta, descubra o que é mais seguro e aprenda a identificar os sinais de alerta.</p>
+        <p class="lead">Fique tranquilo: o banco é fictício e tudo acontece em um ambiente de simulação. Nenhum dinheiro é movimentado e nenhum dado bancário real é solicitado.</p>
+        <p class="lead"><strong>Desconfie, confira e proteja-se. Informação também é segurança!</strong></p>
         <a class="primary" href="#modos">Conhecer as simulações <span>→</span></a>
-        <p class="disclaimer">O SimulaBank é fictício e foi criado apenas para este simulador educativo.</p>
       </div>
       <div class="card-stage" aria-label="Cartão fictício SimulaBank marcado como teste">
         <div class="card-halo"></div>
@@ -179,7 +205,7 @@ footer strong{color:var(--ink)}
     <div class="panel">
       <div class="kicker">Versão simples · Família</div>
       <h2>Vamos aprender a reconhecer alguns golpes?</h2>
-      <p class="lead">São 6 situações do dia a dia. Você leva cerca de 5 minutos. Não é uma prova: escolha a opção que parece mais segura e veja uma explicação depois de cada resposta.</p>
+      <p class="lead">São 6 perguntas curtas. Em cada uma, toque na resposta que você acha certa. Pode errar: é só um treino.</p>
       <div class="family-note">Leia com calma. Se tiver dúvida, pode pedir ajuda a alguém de confiança. O objetivo é aprender, não acertar tudo.</div>
       <div class="actions">
         <button class="primary" type="button" onclick="beginFamily()">Começar as situações →</button>
@@ -192,7 +218,7 @@ footer strong{color:var(--ink)}
     <div class="panel">
       <div class="progress-row"><span id="roundLabel">Rodada 1 de 3</span><span id="countLabel">Cenário 1 de 9</span></div>
       <div class="progress"><span id="progressBar"></span></div>
-      <div id="familyIntro" class="family-note hidden"></div>
+      <div id="familyIntro" class="family-note hidden">Leia com calma e toque em uma resposta.</div>
       <div class="scenario-kicker" id="scenarioKicker">CENÁRIO 1</div>
       <h2 class="scenario-title" id="scenarioTitle">Título</h2>
       <div class="situation" id="scenarioText"></div>
@@ -309,12 +335,102 @@ const fullScenarios = [
 ];
 
 const familyScenarios = [
- {title:"Um número novo no WhatsApp",text:"Uma pessoa manda mensagem dizendo ser seu filho ou sua filha. Conta que trocou de número e pede dinheiro por Pix com urgência.",choices:[{t:"Faço o Pix para ajudar logo.",ok:false},{t:"Ligo para o número antigo ou para outro contato conhecido e confirmo antes.",ok:true}],why:"Alguém pode usar foto e nome de um familiar. Confirme por uma ligação para um número que você já conhece.",rule:"Antes de enviar dinheiro, confirme com a pessoa por outro telefone."},
- {title:"O motoboy do banco",text:"Uma pessoa liga dizendo que seu cartão teve problema. Ela oferece mandar um motoboy para buscar o cartão e resolver a situação.",choices:[{t:"Entrego o cartão para resolver o problema.",ok:false},{t:"Não entrego. Desligo e falo com o banco pelo aplicativo ou telefone oficial.",ok:true}],why:"O banco não precisa recolher seu cartão em casa. Nunca entregue cartão, senha ou código a desconhecidos.",rule:"Seu cartão e sua senha são pessoais. Não entregue a ninguém."},
- {title:"Uma ligação do INSS",text:"Alguém liga dizendo ser do INSS e afirma que você precisa informar um código recebido por SMS para não perder um benefício.",choices:[{t:"Passo o código para não ter problemas.",ok:false},{t:"Não informo o código. Procuro os canais oficiais do INSS para confirmar.",ok:true}],why:"Códigos recebidos por SMS podem permitir acesso a contas. Não informe códigos a quem liga ou manda mensagem.",rule:"Nunca compartilhe códigos recebidos no celular."},
- {title:"Empréstimo liberado",text:"Uma pessoa diz que seu empréstimo foi aprovado, mas pede um Pix antecipado para pagar uma taxa e liberar o dinheiro.",choices:[{t:"Pago a taxa para receber o empréstimo.",ok:false},{t:"Não pago. Verifico a instituição pelos canais oficiais.",ok:true}],why:"Pedido de pagamento antecipado para liberar empréstimo é um forte sinal de alerta. Não faça o Pix.",rule:"Não pague para receber um empréstimo."},
- {title:"Um neto em apuros",text:"Alguém liga chorando e diz ser seu neto. Conta que sofreu um problema e precisa de dinheiro imediatamente, mas pede para você não contar a ninguém.",choices:[{t:"Faço a transferência sem desligar.",ok:false},{t:"Desligo e ligo para meu neto ou para outro familiar conhecido.",ok:true}],why:"Golpistas podem inventar emergências para causar medo e pressa. Confirme a história com a família antes de qualquer transferência.",rule:"Em uma emergência, respire e confirme com outro familiar."},
- {title:"Um código por SMS",text:"Uma pessoa que diz ser do banco pede que você leia em voz alta um código que acabou de chegar no seu celular.",choices:[{t:"Leio o código para provar que sou eu.",ok:false},{t:"Não compartilho. Encerro o contato e procuro o banco pelo canal oficial.",ok:true}],why:"Códigos podem autorizar acesso ou operações. O banco não deve pedir que você informe o código recebido.",rule:"Código de segurança é só seu. Não compartilhe."}
+ {
+  "title": "Mensagem de número novo",
+  "text": "Chega uma mensagem: “Sou seu filho. Mudei de número. Me manda um Pix agora?”",
+  "choices": [
+   {
+    "t": "Mando o Pix.",
+    "ok": false
+   },
+   {
+    "t": "Ligo para o número antigo dele.",
+    "ok": true
+   }
+  ],
+  "why": "Pode ser outra pessoa usando a foto do seu filho ou filha.",
+  "rule": "Antes de mandar dinheiro, ligue para a pessoa."
+ },
+ {
+  "title": "Motoboy do banco",
+  "text": "Ligam e dizem: “Seu cartão tem um problema. Um motoboy vai buscar.”",
+  "choices": [
+   {
+    "t": "Entrego o cartão.",
+    "ok": false
+   },
+   {
+    "t": "Não entrego. Desligo o telefone.",
+    "ok": true
+   }
+  ],
+  "why": "O banco não manda ninguém buscar cartão. É golpe.",
+  "rule": "Não entregue seu cartão a ninguém."
+ },
+ {
+  "title": "Ligação do INSS",
+  "text": "Ligam e dizem: “Sou do INSS. Fale o número que chegou no seu celular.”",
+  "choices": [
+   {
+    "t": "Falo o número.",
+    "ok": false
+   },
+   {
+    "t": "Não falo. Desligo o telefone.",
+    "ok": true
+   }
+  ],
+  "why": "Quem tem esse número pode entrar nas suas contas.",
+  "rule": "Não diga a ninguém os números que chegam no celular."
+ },
+ {
+  "title": "Empréstimo",
+  "text": "Dizem: “Seu empréstimo saiu! Pague uma taxa por Pix para receber.”",
+  "choices": [
+   {
+    "t": "Pago a taxa.",
+    "ok": false
+   },
+   {
+    "t": "Não pago.",
+    "ok": true
+   }
+  ],
+  "why": "Quem cobra antes de emprestar está aplicando um golpe.",
+  "rule": "Não pague nada para receber empréstimo."
+ },
+ {
+  "title": "Neto pedindo ajuda",
+  "text": "Ligam chorando: “Sou seu neto! Preciso de dinheiro agora. Não conte a ninguém.”",
+  "choices": [
+   {
+    "t": "Mando o dinheiro.",
+    "ok": false
+   },
+   {
+    "t": "Desligo e ligo para a família.",
+    "ok": true
+   }
+  ],
+  "why": "Golpistas fingem ser da família e colocam pressa e medo.",
+  "rule": "Ligue para alguém da família antes de ajudar."
+ },
+ {
+  "title": "Número por mensagem",
+  "text": "Alguém diz que é do banco e pede o número que chegou por mensagem no seu celular.",
+  "choices": [
+   {
+    "t": "Falo o número.",
+    "ok": false
+   },
+   {
+    "t": "Não falo. Desligo o telefone.",
+    "ok": true
+   }
+  ],
+  "why": "Esse número é como uma chave. Ele é só seu.",
+  "rule": "O número que chega no celular é segredo."
+ }
 ];
 
 let mode="full",items=[],index=0,answers=[],roundStart=0,currentRound=1,roundScores=[];
@@ -334,7 +450,7 @@ function renderQuestion(){
  $("scenarioKicker").textContent=family?`SITUAÇÃO ${index+1} DE 6`:`RODADA ${item.round} · CENÁRIO ${index+1}`;
  $("scenarioTitle").textContent=item.title;
  $("scenarioText").textContent=item.text;
- $("questionPrompt").textContent=family?"Qual atitude é mais segura?":"O que você faria?";
+ $("questionPrompt").textContent=family?"O que você faz?":"O que você faria?";
  $("feedback").className="feedback hidden";$("feedback").innerHTML="";
  $("nextBtn").classList.add("hidden");
  $("choices").innerHTML="";
@@ -349,7 +465,7 @@ function choose(choice,button){
  const all=[...$("choices").querySelectorAll("button")];
  all.forEach((b,i)=>{b.disabled=true;const c=items[index].choices[i];if(c.ok)b.classList.add("correct");else if(b===button&&!c.ok)b.classList.add("incorrect");});
  const fb=$("feedback");fb.className="feedback "+(choice.ok?"good":"bad");
- fb.innerHTML=`<strong>${choice.ok?"✓ Boa escolha! Essa é a atitude mais segura.":"Vamos aprender com essa situação."}</strong><p>${items[index].why}</p><p class="rule">${items[index].rule}</p>`;
+ fb.innerHTML=`<strong>${choice.ok?"✓ Muito bem! Você acertou.":(mode==="family"?"✗ Cuidado! Essa é a resposta errada.":"Vamos aprender com essa situação.")}</strong><p>${items[index].why}</p><p class="rule">${items[index].rule}</p>`;
  $("nextBtn").classList.remove("hidden");
  $("progressBar").style.width=(((index+1)/items.length)*100)+"%";
 }
@@ -410,6 +526,22 @@ function finishFamily(){
  showOnly("familyFinalView");
 }
 $("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("dark");const dark=document.body.classList.contains("dark");$("themeBtn").textContent=dark?"☀":"☾";$("themeBtn").setAttribute("aria-label",dark?"Ativar modo diurno":"Ativar modo noturno");});
+
+/* Abas: vão até a seção e destacam onde clicar */
+function limparDestaque(){document.querySelectorAll(".destaque").forEach(e=>e.classList.remove("destaque"));}
+document.querySelectorAll('.navlinks a, .hero a[href="#modos"]').forEach(link=>{
+ link.addEventListener("click",ev=>{
+  ev.preventDefault();
+  showHome();
+  limparDestaque();
+  const destino=link.getAttribute("href");
+  const cards=document.querySelectorAll("#modos .mode-card");
+  const alvos=destino==="#sobre"?[$("sobre")]:destino==="#modos"?[cards[0],cards[1]]:[cards[2]];
+  alvos.forEach(a=>a.classList.add("destaque"));
+  setTimeout(()=>alvos[0].scrollIntoView({behavior:"smooth",block:"start"}),50);
+ });
+});
+document.querySelector("main").addEventListener("click",ev=>{if(ev.target.closest("button"))limparDestaque();});
 </script>
 </body>
 </html>
